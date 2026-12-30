@@ -17,7 +17,9 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "db:reset": "prisma migrate reset"
+    "db:reset": "prisma migrate reset",
+    "db:start": "npx supabase start -x gotrue,realtime,storage-api,imgproxy,edge-runtime,logflare,vector,postgrest,mailpit,supavisor",
+    "db:stop": "npx supabase stop"
   },
   "devDependencies": {
     "concurrently": "^10.0.5",
