@@ -1,9 +1,11 @@
 import type { CreatePaymentInput, ListPaymentsQuery } from "@mahatha/validation";
+import type { AuthUser } from "@mahatha/types";
 import { prisma } from "../config/prisma";
 import { AppError } from "../middleware/error-handler";
 import * as customerRepository from "../repositories/customer.repository";
 import * as ledgerRepository from "../repositories/ledger.repository";
 import * as paymentRepository from "../repositories/payment.repository";
+import { recordAudit } from "./audit.service";
 
 export async function listPayments(query: ListPaymentsQuery) {
   const skip = (query.page - 1) * query.pageSize;
@@ -32,7 +34,7 @@ export async function getPayment(id: string) {
   return payment;
 }
 
-export async function createPayment(input: CreatePaymentInput) {
+export async function createPayment(input: CreatePaymentInput, actor: AuthUser) {
   return prisma.$transaction(async (tx) => {
     const customer = await customerRepository.findCustomerById(input.customerId, tx);
     if (!customer) {
@@ -58,6 +60,7 @@ export async function createPayment(input: CreatePaymentInput) {
         date: input.date,
         reference: input.reference,
         notes: input.notes,
+        createdById: actor.id,
       },
       tx,
     );
@@ -74,6 +77,16 @@ export async function createPayment(input: CreatePaymentInput) {
       tx,
     );
 
+    await recordAudit(
+      actor,
+      {
+        action: "payment.create",
+        entityType: "Payment",
+        entityId: payment.id,
+        summary: `Recorded a payment of ₹${input.amount} from ${customer.name}`,
+      },
+      tx,
+    );
     return payment;
   });
 }

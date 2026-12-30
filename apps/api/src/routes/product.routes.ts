@@ -7,7 +7,7 @@ import {
   updateProductSchema,
 } from "@mahatha/validation";
 import * as productController from "../controllers/product.controller";
-import { requireAuth } from "../middleware/auth";
+import { requireAuth, requirePermission } from "../middleware/auth";
 import { validateBody, validateParams, validateQuery } from "../middleware/validate";
 
 export const productRouter = Router();
@@ -25,6 +25,7 @@ productRouter.patch(
 );
 productRouter.patch(
   "/:id/status",
+  requirePermission("product:status"),
   validateParams(idParamSchema),
   validateBody(setProductActiveSchema),
   productController.setProductActive,

@@ -1,8 +1,10 @@
 import type { ListStockMovementsQuery, StockAdjustmentInput, StockEntryInput } from "@mahatha/validation";
+import type { AuthUser } from "@mahatha/types";
 import { prisma } from "../config/prisma";
 import { AppError } from "../middleware/error-handler";
 import * as productRepository from "../repositories/product.repository";
 import * as stockMovementRepository from "../repositories/stock-movement.repository";
+import { recordAudit } from "./audit.service";
 
 export async function listStockMovements(query: ListStockMovementsQuery) {
   const skip = (query.page - 1) * query.pageSize;
@@ -23,7 +25,7 @@ export async function listStockMovements(query: ListStockMovementsQuery) {
   };
 }
 
-export async function createStockEntry(input: StockEntryInput) {
+export async function createStockEntry(input: StockEntryInput, actor: AuthUser) {
   return prisma.$transaction(async (tx) => {
     const product = await productRepository.findProductById(input.productId, tx);
     if (!product) {
@@ -41,6 +43,19 @@ export async function createStockEntry(input: StockEntryInput) {
         date: input.date,
         reason: input.reason,
         notes: input.notes,
+        createdById: actor.id,
+      },
+      tx,
+    );
+
+    await recordAudit(
+      actor,
+      {
+        action: "stock.entry",
+        entityType: "Product",
+        entityId: product.id,
+        summary: `Added ${input.quantity} ${product.unit} of ${product.name}`,
+        changes: { currentStock: { from: Number(product.currentStock), to: balanceAfter } },
       },
       tx,
     );
@@ -49,7 +64,7 @@ export async function createStockEntry(input: StockEntryInput) {
   });
 }
 
-export async function createStockAdjustment(input: StockAdjustmentInput) {
+export async function createStockAdjustment(input: StockAdjustmentInput, actor: AuthUser) {
   return prisma.$transaction(async (tx) => {
     const product = await productRepository.findProductById(input.productId, tx);
     if (!product) {
@@ -67,6 +82,19 @@ export async function createStockAdjustment(input: StockAdjustmentInput) {
         date: new Date(),
         reason: input.reason,
         notes: input.notes,
+        createdById: actor.id,
+      },
+      tx,
+    );
+
+    await recordAudit(
+      actor,
+      {
+        action: "stock.adjustment",
+        entityType: "Product",
+        entityId: product.id,
+        summary: `Adjusted stock of ${product.name}: ${input.reason}`,
+        changes: { currentStock: { from: Number(product.currentStock), to: input.actualStock } },
       },
       tx,
     );

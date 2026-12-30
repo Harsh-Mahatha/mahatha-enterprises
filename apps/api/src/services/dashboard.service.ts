@@ -1,4 +1,6 @@
 import { isLowStock } from "@mahatha/calculations";
+import { hasPermission } from "@mahatha/config";
+import type { AuthUser } from "@mahatha/types";
 import { prisma } from "../config/prisma";
 
 function getTodayRange() {
@@ -9,7 +11,7 @@ function getTodayRange() {
   return { start, end };
 }
 
-export async function getDashboardSummary() {
+export async function getDashboardSummary(viewer: AuthUser) {
   const { start, end } = getTodayRange();
 
   const [todaysInvoices, openingBalanceSum, invoiceTotalSum, paymentAmountSum, totalCustomers, activeProducts, recentInvoices] =
@@ -30,7 +32,7 @@ export async function getDashboardSummary() {
       prisma.invoice.findMany({
         orderBy: { createdAt: "desc" },
         take: 5,
-        include: { customer: true },
+        include: { customer: true, createdBy: { select: { id: true, name: true } } },
       }),
     ]);
 
@@ -48,10 +50,16 @@ export async function getDashboardSummary() {
     Number(invoiceTotalSum._sum.total ?? 0) -
     Number(paymentAmountSum._sum.amount ?? 0);
 
+  const financials = hasPermission(viewer.role, "dashboard:financials")
+    ? {
+        todaysSales: Number(todaysInvoices._sum.total ?? 0).toFixed(2),
+        outstanding: outstanding.toFixed(2),
+      }
+    : {};
+
   return {
-    todaysSales: Number(todaysInvoices._sum.total ?? 0).toFixed(2),
+    ...financials,
     todaysInvoiceCount: todaysInvoices._count,
-    outstanding: outstanding.toFixed(2),
     totalCustomers,
     lowStockCount,
     recentInvoices,

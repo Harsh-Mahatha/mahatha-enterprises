@@ -9,6 +9,6 @@ export async function listUnits(_req: Request, res: Response) {
 
 export async function createUnit(req: Request, res: Response) {
   const input = req.body as CreateUnitInput;
-  const unit = await unitService.createUnit(input);
+  const unit = await unitService.createUnit(input, req.user!);
   res.status(201).json({ success: true, data: unit });
 }

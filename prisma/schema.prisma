@@ -10,6 +10,12 @@ datasource db {
 // Enums
 // ---------------------------------------------------------------------------
 
+enum Role {
+  ADMIN
+  MANAGER
+  STAFF
+}
+
 enum PaymentMode {
   CASH
   UPI
@@ -42,12 +48,43 @@ enum InvoiceStatus {
 model User {
   id           String   @id @default(uuid()) @db.Uuid
   name         String
-  email        String   @unique
+  username     String   @unique
+  // Only the accounts that predate usernames have one; it still works to sign in.
+  email        String?  @unique
   passwordHash String
+  role         Role     @default(STAFF)
+  // Users are deactivated, never deleted, so records keep their author.
+  active       Boolean  @default(true)
+  // The one Admin that can manage other Admins and can't be demoted.
+  isSuperAdmin Boolean  @default(false)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  sessions Session[]
+  sessions       Session[]
+  invoices       Invoice[]
+  payments       Payment[]
+  stockMovements StockMovement[]
+  auditLogs      AuditLog[]
+}
+
+// Append-only record of who changed what. Written in the same transaction as
+// the change it describes.
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  user       User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  // The name at the time of the change, so renaming a user doesn't rewrite history.
+  userName   String
+  action     String
+  entityType String
+  entityId   String?
+  summary    String
+  changes    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+  @@index([entityType, entityId])
 }
 
 model Session {
@@ -175,6 +212,8 @@ model StockMovement {
   reason       String?
   notes        String?
   date         DateTime
+  createdById  String?           @db.Uuid
+  createdBy    User?             @relation(fields: [createdById], references: [id], onDelete: Restrict)
   createdAt    DateTime          @default(now())
 
   @@index([productId, date])
@@ -197,6 +236,8 @@ model Invoice {
   amountPaid    Decimal       @default(0) @db.Decimal(12, 2)
   status        InvoiceStatus @default(UNPAID)
   notes         String?
+  createdById   String?       @db.Uuid
+  createdBy     User?         @relation(fields: [createdById], references: [id], onDelete: Restrict)
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 
@@ -254,6 +295,8 @@ model Payment {
   reference  String?
   notes      String?
   date       DateTime
+  createdById String?    @db.Uuid
+  createdBy   User?      @relation(fields: [createdById], references: [id], onDelete: Restrict)
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
 

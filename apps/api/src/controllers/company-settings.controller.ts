@@ -9,6 +9,6 @@ export async function getSettings(_req: Request, res: Response) {
 
 export async function updateSettings(req: Request, res: Response) {
   const input = req.body as UpdateCompanySettingsInput;
-  const settings = await companySettingsService.updateCompanySettings(input);
+  const settings = await companySettingsService.updateCompanySettings(input, req.user!);
   res.json({ success: true, data: settings });
 }

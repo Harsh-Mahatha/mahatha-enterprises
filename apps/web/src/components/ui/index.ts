@@ -1,6 +1,7 @@
 export * from "./Button";
 export * from "./IconButton";
 export * from "./Input";
+export * from "./PasswordInput";
 export * from "./Label";
 export * from "./Textarea";
 export * from "./Select";

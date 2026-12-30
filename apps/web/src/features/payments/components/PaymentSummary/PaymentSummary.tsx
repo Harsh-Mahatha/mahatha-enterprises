@@ -39,6 +39,7 @@ export function PaymentSummary({ payment }: PaymentSummaryProps) {
         <DescriptionItem label="Mode">
           <Badge variant="outline">{modeLabel[payment.mode]}</Badge>
         </DescriptionItem>
+        <DescriptionItem label="Recorded by">{payment.createdBy?.name ?? "—"}</DescriptionItem>
         <DescriptionItem label="Reference">{payment.reference ?? "—"}</DescriptionItem>
         <DescriptionItem label="Notes" className="sm:col-span-2">
           {payment.notes ?? "—"}

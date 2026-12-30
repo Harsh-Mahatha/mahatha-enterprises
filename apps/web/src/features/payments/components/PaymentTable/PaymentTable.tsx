@@ -38,6 +38,7 @@ function buildColumns(showCustomer: boolean): DataTableColumn<Payment>[] {
     },
     { id: "mode", header: "Mode", cell: (row) => <Badge variant="outline">{modeLabel[row.mode]}</Badge> },
     { id: "reference", header: "Reference", cell: (row) => row.reference ?? "—" },
+    { id: "createdBy", header: "Recorded by", cell: (row) => row.createdBy?.name ?? "—" },
   );
 
   return columns;

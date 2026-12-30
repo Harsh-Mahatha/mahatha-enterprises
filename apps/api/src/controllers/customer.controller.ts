@@ -22,18 +22,18 @@ export async function getCustomer(req: Request<IdParams>, res: Response) {
 
 export async function createCustomer(req: Request, res: Response) {
   const input = req.body as CreateCustomerInput;
-  const customer = await customerService.createCustomer(input);
+  const customer = await customerService.createCustomer(input, req.user!);
   res.status(201).json({ success: true, data: customer });
 }
 
 export async function updateCustomer(req: Request<IdParams>, res: Response) {
   const input = req.body as UpdateCustomerInput;
-  const customer = await customerService.updateCustomer(req.params.id, input);
+  const customer = await customerService.updateCustomer(req.params.id, input, req.user!);
   res.json({ success: true, data: customer });
 }
 
 export async function setCustomerActive(req: Request<IdParams>, res: Response) {
   const { active } = req.body as SetCustomerActiveInput;
-  const customer = await customerService.setCustomerActive(req.params.id, active);
+  const customer = await customerService.setCustomerActive(req.params.id, active, req.user!);
   res.json({ success: true, data: customer });
 }

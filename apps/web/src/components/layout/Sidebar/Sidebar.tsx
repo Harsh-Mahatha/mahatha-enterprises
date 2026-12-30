@@ -5,14 +5,16 @@ import { usePathname } from "next/navigation";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { navItems } from "@/constants/nav";
+import { useCan } from "@/features/auth/context";
 import { cn } from "@/lib/utils";
 
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const can = useCan();
 
   return (
     <nav className="flex flex-1 flex-col gap-1 p-3">
-      {navItems.map((item) => {
+      {navItems.filter((item) => !item.permission || can(item.permission)).map((item) => {
         const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
         const Icon = item.icon;
 

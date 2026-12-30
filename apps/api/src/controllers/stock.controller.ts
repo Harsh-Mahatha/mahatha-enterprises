@@ -10,12 +10,12 @@ export async function listStockMovements(_req: Request, res: Response) {
 
 export async function createStockEntry(req: Request, res: Response) {
   const input = req.body as StockEntryInput;
-  const product = await stockService.createStockEntry(input);
+  const product = await stockService.createStockEntry(input, req.user!);
   res.status(201).json({ success: true, data: product });
 }
 
 export async function createStockAdjustment(req: Request, res: Response) {
   const input = req.body as StockAdjustmentInput;
-  const product = await stockService.createStockAdjustment(input);
+  const product = await stockService.createStockAdjustment(input, req.user!);
   res.status(201).json({ success: true, data: product });
 }

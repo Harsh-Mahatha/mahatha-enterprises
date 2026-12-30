@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { KeyRound, LogOut, Menu, User } from "lucide-react";
+import { ROLE_LABELS } from "@mahatha/config";
 import { IconButton } from "@/components/ui/IconButton";
 import {
   Dropdown,
@@ -13,7 +14,7 @@ import {
   DropdownTrigger,
 } from "@/components/ui/Dropdown";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
-import { useAuth } from "@/features/auth/context";
+import { useAuth, useCan } from "@/features/auth/context";
 
 export type HeaderProps = {
   onMenuClick: () => void;
@@ -21,6 +22,7 @@ export type HeaderProps = {
 
 export function Header({ onMenuClick }: HeaderProps) {
   const { user, logout } = useAuth();
+  const can = useCan();
   const router = useRouter();
 
   async function handleLogout() {
@@ -42,14 +44,20 @@ export function Header({ onMenuClick }: HeaderProps) {
           </IconButton>
         </DropdownTrigger>
         <DropdownContent align="end">
-          {user ? <DropdownLabel>{user.name}</DropdownLabel> : null}
+          {user ? (
+            <DropdownLabel>
+              {user.name} · {ROLE_LABELS[user.role]}
+            </DropdownLabel>
+          ) : null}
           <DropdownSeparator />
-          <DropdownItem asChild>
-            <Link href="/settings/change-password" className="flex items-center gap-2">
-              <KeyRound className="size-4" />
-              Change password
-            </Link>
-          </DropdownItem>
+          {can("password:change") ? (
+            <DropdownItem asChild>
+              <Link href="/settings/change-password" className="flex items-center gap-2">
+                <KeyRound className="size-4" />
+                Change password
+              </Link>
+            </DropdownItem>
+          ) : null}
           <DropdownItem onSelect={handleLogout} className="text-destructive">
             <LogOut className="size-4" />
             Log out

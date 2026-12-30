@@ -9,6 +9,7 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Pagination } from "@/components/tables/Pagination";
+import { useCan } from "@/features/auth/context";
 import { ProductTable } from "@/features/products";
 import { StockMovementTable } from "@/features/inventory";
 import * as productService from "@/services/api/products";
@@ -18,6 +19,7 @@ const PAGE_SIZE = 20;
 
 export default function InventoryPage() {
   const [movementsPage, setMovementsPage] = useState(1);
+  const can = useCan();
 
   const {
     data: products,
@@ -47,12 +49,14 @@ export default function InventoryPage() {
         description="Current stock levels and stock movement history."
         actions={
           <>
-            <Button variant="outline" asChild>
-              <Link href="/inventory/adjustment">
-                <ClipboardList />
-                Stock adjustment
-              </Link>
-            </Button>
+            {can("stock:adjust") ? (
+              <Button variant="outline" asChild>
+                <Link href="/inventory/adjustment">
+                  <ClipboardList />
+                  Stock adjustment
+                </Link>
+              </Button>
+            ) : null}
             <Button asChild>
               <Link href="/inventory/entry">
                 <PackagePlus />
