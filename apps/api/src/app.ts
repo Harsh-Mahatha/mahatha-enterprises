@@ -18,7 +18,8 @@ export function createApp() {
 
   app.use(compression());
   app.use(cors({ origin: env.webOrigin, credentials: true }));
-  app.use(express.json());
+  // Room for a full spreadsheet import; the default is 100kb.
+  app.use(express.json({ limit: "1mb" }));
   app.use(cookieParser());
 
   // Responses are per-user, so only the browser may cache them, and it must

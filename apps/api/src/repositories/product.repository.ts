@@ -16,7 +16,7 @@ export function findProducts(params: { search?: string; skip: number; take: numb
   return Promise.all([
     client.product.findMany({
       where,
-      orderBy: { name: "asc" },
+      orderBy: [{ name: "asc" }, { id: "asc" }],
       skip: params.skip,
       take: params.take,
     }),
@@ -67,4 +67,12 @@ export function adjustCurrentStock(id: string, delta: number, client: Client = p
     where: { id },
     data: { currentStock: { increment: delta } },
   });
+}
+
+export function findProductNames(client: Client = prisma) {
+  return client.product.findMany({ select: { name: true } });
+}
+
+export function createProducts(data: ProductCreateData[], client: Client = prisma) {
+  return client.product.createManyAndReturn({ data });
 }

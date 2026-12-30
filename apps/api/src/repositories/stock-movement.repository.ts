@@ -38,7 +38,7 @@ export function findStockMovements(
   return Promise.all([
     client.stockMovement.findMany({
       where,
-      orderBy: { date: "desc" },
+      orderBy: [{ date: "desc" }, { id: "asc" }],
       skip: params.skip,
       take: params.take,
       include: { product: true, createdBy: { select: { id: true, name: true } } },

@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   createCustomerSchema,
   idParamSchema,
+  importRowsSchema,
   listCustomersQuerySchema,
   paginationQuerySchema,
   setCustomerActiveSchema,
@@ -18,6 +19,7 @@ customerRouter.use(requireAuth);
 
 customerRouter.get("/", validateQuery(listCustomersQuerySchema), customerController.listCustomers);
 customerRouter.post("/", validateBody(createCustomerSchema), customerController.createCustomer);
+customerRouter.post("/import", validateBody(importRowsSchema), customerController.importCustomers);
 customerRouter.get("/:id", validateParams(idParamSchema), customerController.getCustomer);
 customerRouter.patch(
   "/:id",

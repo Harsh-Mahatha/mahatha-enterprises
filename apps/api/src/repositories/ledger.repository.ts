@@ -42,10 +42,14 @@ export function findLedgerEntries(
   return Promise.all([
     client.customerLedgerEntry.findMany({
       where,
-      orderBy: { createdAt: "asc" },
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
       skip: params.skip,
       take: params.take,
     }),
     client.customerLedgerEntry.count({ where }),
   ]);
+}
+
+export function createLedgerEntries(data: Prisma.CustomerLedgerEntryCreateManyInput[], client: Client = prisma) {
+  return client.customerLedgerEntry.createMany({ data });
 }

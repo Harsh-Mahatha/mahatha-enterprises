@@ -31,7 +31,7 @@ export function findPayments(
   return Promise.all([
     client.payment.findMany({
       where,
-      orderBy: { date: "desc" },
+      orderBy: [{ date: "desc" }, { id: "asc" }],
       skip: params.skip,
       take: params.take,
       include: { customer: true, createdBy: { select: { id: true, name: true } } },
