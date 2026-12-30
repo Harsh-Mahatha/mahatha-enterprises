@@ -19,7 +19,8 @@
     "db:studio": "prisma studio",
     "db:reset": "prisma migrate reset",
     "db:start": "npx supabase start -x gotrue,realtime,storage-api,imgproxy,edge-runtime,logflare,vector,postgrest,mailpit,supavisor",
-    "db:stop": "npx supabase stop"
+    "db:stop": "npx supabase stop",
+    "admin:create": "tsx prisma/create-super-admin.ts"
   },
   "devDependencies": {
     "concurrently": "^10.0.5",

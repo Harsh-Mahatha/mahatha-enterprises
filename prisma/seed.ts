@@ -6,13 +6,19 @@ import { PrismaPg } from "@prisma/adapter-pg";
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
-const DEV_ADMIN_EMAIL = "admin@mahathaenterprises.example";
+const DEV_ADMIN_USERNAME = "admin";
 const DEV_ADMIN_PASSWORD = "password123";
 
 async function main() {
+  // This wipes every table, so it only ever runs against a database on this machine.
+  const host = new URL(process.env.DATABASE_URL ?? "").hostname;
+  if (host !== "localhost" && host !== "127.0.0.1") {
+    throw new Error(`Refusing to seed "${host}": the seed deletes all data and is for local development only.`);
+  }
+
   // Dev-only reset so this script is safe to re-run (FK-safe delete order).
   await prisma.session.deleteMany();
-  await prisma.user.deleteMany();
+  await prisma.auditLog.deleteMany();
   await prisma.customerLedgerEntry.deleteMany();
   await prisma.stockMovement.deleteMany();
   await prisma.invoiceDiscount.deleteMany();
@@ -23,6 +29,8 @@ async function main() {
   await prisma.product.deleteMany();
   await prisma.customer.deleteMany();
   await prisma.companySettings.deleteMany();
+  // Last: invoices, payments and stock movements reference their author.
+  await prisma.user.deleteMany();
 
   await prisma.unit.deleteMany();
   await prisma.unit.createMany({
@@ -42,7 +50,9 @@ async function main() {
   await prisma.user.create({
     data: {
       name: "Admin",
-      email: DEV_ADMIN_EMAIL,
+      username: DEV_ADMIN_USERNAME,
+      role: "ADMIN",
+      isSuperAdmin: true,
       passwordHash: await bcrypt.hash(DEV_ADMIN_PASSWORD, 12),
     },
   });
@@ -107,7 +117,7 @@ async function main() {
   }
 
   console.log("Seed complete.");
-  console.log(`Dev login: ${DEV_ADMIN_EMAIL} / ${DEV_ADMIN_PASSWORD}`);
+  console.log(`Dev login: ${DEV_ADMIN_USERNAME} / ${DEV_ADMIN_PASSWORD}`);
 }
 
 main()
