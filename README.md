@@ -69,19 +69,38 @@ Never point your development `.env` at production.
 
 ```bash
 npm run db:start    # start local Supabase (Postgres on port 54322)
-npm run db:deploy   # apply migrations
+npm run db:migrate  # apply pending migrations
 npm run db:seed     # sample data; deletes everything first, local only
 npm run db:stop     # stop it when you're done
 ```
 
-Use the `DATABASE_URL` from `.env.example`. Prisma 7 reads its schema and
-migration config from `prisma.config.ts`.
+Use the `DATABASE_URL` from `.env.example`. Prisma 7 reads its schema location
+and connection from `prisma.config.ts`.
+
+## Migrations
+
+Supabase owns the migrations (`supabase/migrations`). Prisma provides the client
+and the schema definition (`prisma/schema.prisma`).
+
+To change the schema, edit `schema.prisma`, then:
+
+```bash
+npm run db:migration:new -- add_something   # creates an empty SQL file
+npm run db:diff -- -o supabase/migrations/<new file>.sql
+npm run db:migrate                          # apply locally
+npm run db:generate                         # regenerate the Prisma client
+```
+
+Run `db:diff` while the local database has every earlier migration applied, and
+read the SQL before applying it.
+
+`db:status` and `db:deploy` use the linked remote project (`npx supabase link`).
 
 ## Deploying roles and the activity log
 
 1. Back up the production database.
-2. With `DATABASE_URL` set to production for these commands only, run
-   `npm run db:deploy`, then `npm run admin:create`.
+2. Run `npm run db:deploy`. Then, with `DATABASE_URL` set to production for this
+   command only, run `npm run admin:create`.
 3. Deploy the API and web app. Sign in as the super admin and add your staff
    under **Users**.
 
@@ -114,16 +133,19 @@ request.
 Sign in with a username (or the email of an older account). The seeded dev
 super admin is `admin` / `password123`.
 
-## Prisma commands
+## Database commands
 
 | Command | Purpose |
 | --- | --- |
 | `npm run db:generate` | Regenerate the Prisma client |
-| `npm run db:migrate` | Create and apply a dev migration |
-| `npm run db:deploy` | Apply existing migrations (production) |
+| `npm run db:migration:new -- <name>` | Create an empty migration file |
+| `npm run db:diff` | Print the SQL from the local database to `schema.prisma` |
+| `npm run db:migrate` | Apply pending migrations locally |
+| `npm run db:status` | Compare local and remote migrations |
+| `npm run db:deploy` | Push migrations to the linked remote project |
 | `npm run db:seed` | Run the seed script |
 | `npm run db:studio` | Open Prisma Studio |
-| `npm run db:reset` | Drop, recreate, migrate, and reseed the dev database |
+| `npm run db:reset` | Recreate the local database, migrate, and seed |
 
 ## Development
 

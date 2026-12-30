@@ -10,7 +10,8 @@ Business management app (invoicing, customer ledger, sales, stock). See `Mahatha
 - `packages/validation` — shared Zod schemas, same build model as `packages/types`.
 - `packages/config` — shared runtime constants used by both apps (e.g. the session cookie name).
 - `packages/calculations` — the canonical invoice calculation (`calculateInvoice`, `getInvoiceOutstanding`) and stock-status rule (`isLowStock`); both `apps/web` and `apps/api` import from here rather than reimplementing.
-- `prisma/` — single Prisma schema and migrations for the whole app (used by `apps/api`).
+- `prisma/` — single Prisma schema and seed scripts for the whole app (used by `apps/api`).
+- `supabase/` — local Supabase config and SQL migrations. Migrations are managed by the Supabase CLI, not Prisma Migrate (see README, "Migrations").
 
 ## Conventions
 
