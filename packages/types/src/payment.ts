@@ -1,5 +1,7 @@
 import type { Customer } from "./customer";
 
+import type { UserRef } from "./auth";
+
 export type PaymentMode = "CASH" | "UPI" | "BANK" | "OTHER";
 
 export type Payment = {
@@ -12,6 +14,7 @@ export type Payment = {
   reference: string | null;
   notes: string | null;
   date: string;
+  createdBy?: UserRef | null;
   createdAt: string;
   updatedAt: string;
 };

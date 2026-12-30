@@ -2,6 +2,8 @@ import type { Customer } from "./customer";
 import type { PaymentMode } from "./payment";
 import type { Product } from "./product";
 
+import type { UserRef } from "./auth";
+
 export type InvoiceStatus = "PAID" | "PARTIAL" | "UNPAID";
 
 export type InvoiceItem = {
@@ -36,6 +38,7 @@ export type Invoice = {
   amountPaid: string;
   status: InvoiceStatus;
   notes: string | null;
+  createdBy?: UserRef | null;
   createdAt: string;
   updatedAt: string;
   items?: InvoiceItem[];
