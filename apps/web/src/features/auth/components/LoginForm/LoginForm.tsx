@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import { FormField } from "@/components/forms/FormField";
 import { ApiError } from "@/services/api/client";
 import { useAuth } from "@/features/auth/context";
@@ -42,9 +43,8 @@ export function LoginForm() {
         />
       </FormField>
       <FormField label="Password" htmlFor="password" required>
-        <Input
+        <PasswordInput
           id="password"
-          type="password"
           autoComplete="current-password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}

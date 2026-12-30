@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import { FormField } from "@/components/forms/FormField";
 import { toast } from "@/components/ui/Toast";
 import { ApiError } from "@/services/api/client";
@@ -33,9 +33,8 @@ export function ChangePasswordForm() {
   return (
     <form onSubmit={handleSubmit} className="flex max-w-sm flex-col gap-4">
       <FormField label="Current password" htmlFor="currentPassword" required>
-        <Input
+        <PasswordInput
           id="currentPassword"
-          type="password"
           autoComplete="current-password"
           value={currentPassword}
           onChange={(event) => setCurrentPassword(event.target.value)}
@@ -43,9 +42,8 @@ export function ChangePasswordForm() {
         />
       </FormField>
       <FormField label="New password" htmlFor="newPassword" required description="At least 8 characters.">
-        <Input
+        <PasswordInput
           id="newPassword"
-          type="password"
           autoComplete="new-password"
           minLength={8}
           value={newPassword}
