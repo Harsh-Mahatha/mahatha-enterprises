@@ -14,12 +14,16 @@ import { ProductTable } from "@/features/products";
 import { StockMovementTable } from "@/features/inventory";
 import * as productService from "@/services/api/products";
 import * as inventoryService from "@/services/api/inventory";
+import { ExportButton } from "@/components/excel";
+import { productColumns, stockMovementColumns } from "@/lib/excel/columns";
+import { downloadExcel, fetchAll } from "@/lib/excel/workbook";
 
 const PAGE_SIZE = 20;
 
 export default function InventoryPage() {
   const [movementsPage, setMovementsPage] = useState(1);
   const can = useCan();
+  const [tab, setTab] = useState("stock");
 
   const {
     data: products,
@@ -49,6 +53,22 @@ export default function InventoryPage() {
         description="Current stock levels and stock movement history."
         actions={
           <>
+            {/* Exports whichever tab is open. */}
+            <ExportButton
+              onExport={async () =>
+                tab === "stock"
+                  ? downloadExcel(
+                      "inventory",
+                      productColumns,
+                      await fetchAll((params) => productService.listProducts(params)),
+                    )
+                  : downloadExcel(
+                      "stock-history",
+                      stockMovementColumns,
+                      await fetchAll((params) => inventoryService.listStockMovements(params)),
+                    )
+              }
+            />
             {can("stock:adjust") ? (
               <Button variant="outline" asChild>
                 <Link href="/inventory/adjustment">
@@ -66,7 +86,7 @@ export default function InventoryPage() {
           </>
         }
       />
-      <Tabs defaultValue="stock">
+      <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
           <TabsTrigger value="stock">Current stock</TabsTrigger>
           <TabsTrigger value="history">Stock history</TabsTrigger>

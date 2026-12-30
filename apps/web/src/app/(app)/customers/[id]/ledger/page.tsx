@@ -15,6 +15,9 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Pagination } from "@/components/tables/Pagination";
 import { LedgerTable } from "@/features/ledger";
 import * as ledgerService from "@/services/api/ledger";
+import { ExportButton } from "@/components/excel";
+import { ledgerColumns } from "@/lib/excel/columns";
+import { downloadExcel, fetchAll } from "@/lib/excel/workbook";
 
 const PAGE_SIZE = 50;
 
@@ -47,12 +50,23 @@ export default function CustomerLedgerPage() {
         title={`${data.customer.name} — Ledger`}
         description="Opening balance, invoices, and payments for this customer."
         actions={
-          <Button asChild>
-            <Link href={`/payments/new?customerId=${customerId}`}>
-              <Plus />
-              Record payment
-            </Link>
-          </Button>
+          <>
+            <ExportButton
+              onExport={async () =>
+                downloadExcel(
+                  `ledger-${data.customer.name.replace(/[^\p{L}\p{N}]+/gu, "-")}`,
+                  ledgerColumns,
+                  await fetchAll((params) => ledgerService.getCustomerLedger(customerId, params)),
+                )
+              }
+            />
+            <Button asChild>
+              <Link href={`/payments/new?customerId=${customerId}`}>
+                <Plus />
+                Record payment
+              </Link>
+            </Button>
+          </>
         }
       />
       <Card>

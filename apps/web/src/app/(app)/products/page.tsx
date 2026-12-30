@@ -13,6 +13,10 @@ import { ListPageLayout } from "@/components/templates";
 import { ProductTable } from "@/features/products";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import * as productService from "@/services/api/products";
+import { ExportButton, ImportDialog } from "@/components/excel";
+import { productColumns } from "@/lib/excel/columns";
+import { productImportFields } from "@/lib/excel/import-fields";
+import { downloadExcel, fetchAll } from "@/lib/excel/workbook";
 
 const PAGE_SIZE = 20;
 
@@ -32,12 +36,24 @@ export default function ProductsPage() {
       title="Products"
       description="Manage what you sell and their selling prices."
       actions={
-        <Button asChild>
-          <Link href="/products/new">
-            <Plus />
-            Add product
-          </Link>
-        </Button>
+        <>
+          <ImportDialog noun="products" fields={productImportFields} importRows={productService.importProducts} />
+          <ExportButton
+            onExport={async () =>
+              downloadExcel(
+                "products",
+                productColumns,
+                await fetchAll((params) => productService.listProducts({ search: debouncedSearch, ...params })),
+              )
+            }
+          />
+          <Button asChild>
+            <Link href="/products/new">
+              <Plus />
+              Add product
+            </Link>
+          </Button>
+        </>
       }
       toolbar={
         <Toolbar>

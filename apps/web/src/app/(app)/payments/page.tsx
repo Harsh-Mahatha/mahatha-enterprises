@@ -11,6 +11,9 @@ import { ListPageLayout } from "@/components/templates";
 import { Pagination } from "@/components/tables/Pagination";
 import { PaymentTable } from "@/features/payments";
 import * as paymentService from "@/services/api/payments";
+import { ExportButton } from "@/components/excel";
+import { paymentColumns } from "@/lib/excel/columns";
+import { downloadExcel, fetchAll } from "@/lib/excel/workbook";
 
 const PAGE_SIZE = 20;
 
@@ -30,12 +33,23 @@ function PaymentsPageContent() {
       title="Payments"
       description={customerId ? "Payment history for this customer." : "All recorded payments."}
       actions={
-        <Button asChild>
-          <Link href={customerId ? `/payments/new?customerId=${customerId}` : "/payments/new"}>
-            <Plus />
-            Record payment
-          </Link>
-        </Button>
+        <>
+          <ExportButton
+            onExport={async () =>
+              downloadExcel(
+                "payments",
+                paymentColumns,
+                await fetchAll((params) => paymentService.listPayments({ customerId, ...params })),
+              )
+            }
+          />
+          <Button asChild>
+            <Link href={customerId ? `/payments/new?customerId=${customerId}` : "/payments/new"}>
+              <Plus />
+              Record payment
+            </Link>
+          </Button>
+        </>
       }
     >
       {error ? (

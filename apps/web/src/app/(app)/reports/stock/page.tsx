@@ -9,6 +9,9 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { DataTable, type DataTableColumn } from "@/components/tables/DataTable";
 import { ReportSummary } from "@/features/reports";
 import * as reportsService from "@/services/api/reports";
+import { ExportButton } from "@/components/excel";
+import { stockReportColumns } from "@/lib/excel/columns";
+import { downloadExcel } from "@/lib/excel/workbook";
 
 const columns: DataTableColumn<StockReportItem>[] = [
   { id: "name", header: "Product", cell: (row) => row.name },
@@ -37,7 +40,17 @@ export default function StockReportPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Stock report" description="Current stock for every active product." />
+      <PageHeader
+        title="Stock report"
+        description="Current stock for every active product."
+        actions={
+          <ExportButton
+            onExport={async () =>
+              downloadExcel("stock-report", stockReportColumns, (await reportsService.getStockReport()).items)
+            }
+          />
+        }
+      />
 
       {error ? (
         <ErrorState description="Could not load the stock report." onRetry={() => refetch()} />

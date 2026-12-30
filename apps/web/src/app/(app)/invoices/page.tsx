@@ -16,6 +16,9 @@ import { ListPageLayout } from "@/components/templates";
 import { InvoiceTable } from "@/features/invoices";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import * as invoiceService from "@/services/api/invoices";
+import { ExportButton } from "@/components/excel";
+import { invoiceColumns } from "@/lib/excel/columns";
+import { downloadExcel, fetchAll } from "@/lib/excel/workbook";
 
 const PAGE_SIZE = 20;
 
@@ -52,12 +55,30 @@ function InvoicesPageContent() {
       title="Invoices"
       description={customerId ? "Invoices for this customer." : "All sales invoices."}
       actions={
-        <Button asChild>
-          <Link href="/invoices/new">
-            <Plus />
-            Create invoice
-          </Link>
-        </Button>
+        <>
+          <ExportButton
+            onExport={async () =>
+              downloadExcel(
+                "invoices",
+                invoiceColumns,
+                await fetchAll((params) =>
+                  invoiceService.listInvoices({
+                    search: debouncedSearch,
+                    customerId,
+                    status: status === "ALL" ? undefined : (status as InvoiceStatus),
+                    ...params,
+                  }),
+                ),
+              )
+            }
+          />
+          <Button asChild>
+            <Link href="/invoices/new">
+              <Plus />
+              Create invoice
+            </Link>
+          </Button>
+        </>
       }
       toolbar={
         <Toolbar>

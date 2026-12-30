@@ -16,6 +16,9 @@ import { StockMovementTable } from "@/features/inventory";
 import { ApiError } from "@/services/api/client";
 import * as productService from "@/services/api/products";
 import * as inventoryService from "@/services/api/inventory";
+import { ExportButton } from "@/components/excel";
+import { stockMovementColumns } from "@/lib/excel/columns";
+import { downloadExcel, fetchAll } from "@/lib/excel/workbook";
 
 export default function ProductDetailPage() {
   const { id: productId } = useParams<{ id: string }>();
@@ -128,7 +131,18 @@ export default function ProductDetailPage() {
           <div className="flex flex-col gap-6">
             <ProductSummary product={product} />
             <div className="flex flex-col gap-3">
-              <Heading as="h2">Stock history</Heading>
+              <div className="flex items-center justify-between gap-2">
+                <Heading as="h2">Stock history</Heading>
+                <ExportButton
+                  onExport={async () =>
+                    downloadExcel(
+                      `stock-history-${product.sku}`,
+                      stockMovementColumns,
+                      await fetchAll((params) => inventoryService.listStockMovements({ productId, ...params })),
+                    )
+                  }
+                />
+              </div>
               <StockMovementTable movements={movements?.items ?? []} loading={movementsLoading} showProduct={false} />
             </div>
           </div>
