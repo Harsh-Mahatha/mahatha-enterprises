@@ -1,8 +1,10 @@
 import type { CreateCustomerInput, ListCustomersQuery, UpdateCustomerInput } from "@mahatha/validation";
+import type { AuthUser } from "@mahatha/types";
 import { prisma } from "../config/prisma";
 import { AppError } from "../middleware/error-handler";
 import * as customerRepository from "../repositories/customer.repository";
 import * as ledgerRepository from "../repositories/ledger.repository";
+import { diffFields, recordAudit } from "./audit.service";
 
 export async function listCustomers(query: ListCustomersQuery) {
   const skip = (query.page - 1) * query.pageSize;
@@ -31,7 +33,7 @@ export async function getCustomer(id: string) {
   return customer;
 }
 
-export async function createCustomer(input: CreateCustomerInput) {
+export async function createCustomer(input: CreateCustomerInput, actor: AuthUser) {
   return prisma.$transaction(async (tx) => {
     const customer = await customerRepository.createCustomer(
       {
@@ -57,21 +59,58 @@ export async function createCustomer(input: CreateCustomerInput) {
       );
     }
 
+    await recordAudit(
+      actor,
+      {
+        action: "customer.create",
+        entityType: "Customer",
+        entityId: customer.id,
+        summary: `Added customer ${customer.name}`,
+        changes: input.openingBalance !== 0 ? { openingBalance: { from: 0, to: input.openingBalance } } : undefined,
+      },
+      tx,
+    );
     return customer;
   });
 }
 
-export async function updateCustomer(id: string, input: UpdateCustomerInput) {
-  await getCustomer(id);
-  return customerRepository.updateCustomer(id, {
-    name: input.name,
-    phone: input.phone ?? null,
-    email: input.email ?? null,
-    address: input.address ?? null,
+export async function updateCustomer(id: string, input: UpdateCustomerInput, actor: AuthUser) {
+  const before = await getCustomer(id);
+  return prisma.$transaction(async (tx) => {
+    const customer = await customerRepository.updateCustomer(
+      id,
+      {
+        name: input.name,
+        phone: input.phone ?? null,
+        email: input.email ?? null,
+        address: input.address ?? null,
+      },
+      tx,
+    );
+    const changes = diffFields(before, customer, ["name", "phone", "email", "address"]);
+    await recordAudit(
+      actor,
+      { action: "customer.update", entityType: "Customer", entityId: id, summary: `Edited customer ${before.name}`, changes },
+      tx,
+    );
+    return customer;
   });
 }
 
-export async function setCustomerActive(id: string, active: boolean) {
-  await getCustomer(id);
-  return customerRepository.setCustomerActive(id, active);
+export async function setCustomerActive(id: string, active: boolean, actor: AuthUser) {
+  const before = await getCustomer(id);
+  return prisma.$transaction(async (tx) => {
+    const customer = await customerRepository.setCustomerActive(id, active, tx);
+    await recordAudit(
+      actor,
+      {
+        action: "customer.status",
+        entityType: "Customer",
+        entityId: id,
+        summary: `${active ? "Activated" : "Deactivated"} customer ${before.name}`,
+      },
+      tx,
+    );
+    return customer;
+  });
 }

@@ -15,3 +15,7 @@ export function deleteSessionByTokenHash(tokenHash: string) {
 export function deleteOtherSessionsForUser(userId: string, exceptTokenHash: string) {
   return prisma.session.deleteMany({ where: { userId, NOT: { tokenHash: exceptTokenHash } } });
 }
+
+export function deleteSessionsForUser(userId: string) {
+  return prisma.session.deleteMany({ where: { userId } });
+}

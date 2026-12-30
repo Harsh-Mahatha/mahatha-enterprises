@@ -1,8 +1,10 @@
 import type { CreateProductInput, ListProductsQuery, UpdateProductInput } from "@mahatha/validation";
+import type { AuthUser } from "@mahatha/types";
 import { prisma } from "../config/prisma";
 import { AppError } from "../middleware/error-handler";
 import * as productRepository from "../repositories/product.repository";
 import * as unitService from "./unit.service";
+import { diffFields, recordAudit } from "./audit.service";
 
 export async function listProducts(query: ListProductsQuery) {
   const skip = (query.page - 1) * query.pageSize;
@@ -31,7 +33,7 @@ export async function getProduct(id: string) {
   return product;
 }
 
-export async function createProduct(input: CreateProductInput) {
+export async function createProduct(input: CreateProductInput, actor: AuthUser) {
   const unit = await unitService.resolveUnitName(input.unit);
 
   // Sequential, race-free SKU generation (SKU-000001, ...) in the same
@@ -43,7 +45,7 @@ export async function createProduct(input: CreateProductInput) {
       update: { value: { increment: 1 } },
     });
 
-    return productRepository.createProduct(
+    const product = await productRepository.createProduct(
       {
         name: input.name,
         sku: `SKU-${String(counter.value).padStart(6, "0")}`,
@@ -54,22 +56,55 @@ export async function createProduct(input: CreateProductInput) {
       },
       tx,
     );
+
+    await recordAudit(
+      actor,
+      { action: "product.create", entityType: "Product", entityId: product.id, summary: `Added product ${product.name}` },
+      tx,
+    );
+    return product;
   });
 }
 
-export async function updateProduct(id: string, input: UpdateProductInput) {
-  await getProduct(id);
+export async function updateProduct(id: string, input: UpdateProductInput, actor: AuthUser) {
+  const before = await getProduct(id);
   const unit = await unitService.resolveUnitName(input.unit);
-  return productRepository.updateProduct(id, {
-    name: input.name,
-    unit,
-    mrp: input.mrp,
-    sellingPrice: input.sellingPrice,
-    minStockLevel: input.minStockLevel,
+  return prisma.$transaction(async (tx) => {
+    const product = await productRepository.updateProduct(
+      id,
+      {
+        name: input.name,
+        unit,
+        mrp: input.mrp,
+        sellingPrice: input.sellingPrice,
+        minStockLevel: input.minStockLevel,
+      },
+      tx,
+    );
+    const changes = diffFields(before, product, ["name", "unit", "mrp", "sellingPrice", "minStockLevel"]);
+    await recordAudit(
+      actor,
+      { action: "product.update", entityType: "Product", entityId: id, summary: `Edited product ${before.name}`, changes },
+      tx,
+    );
+    return product;
   });
 }
 
-export async function setProductActive(id: string, active: boolean) {
-  await getProduct(id);
-  return productRepository.setProductActive(id, active);
+export async function setProductActive(id: string, active: boolean, actor: AuthUser) {
+  const before = await getProduct(id);
+  return prisma.$transaction(async (tx) => {
+    const product = await productRepository.setProductActive(id, active, tx);
+    await recordAudit(
+      actor,
+      {
+        action: "product.status",
+        entityType: "Product",
+        entityId: id,
+        summary: `${active ? "Activated" : "Deactivated"} product ${before.name}`,
+      },
+      tx,
+    );
+    return product;
+  });
 }

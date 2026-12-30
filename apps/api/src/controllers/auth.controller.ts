@@ -16,8 +16,8 @@ function sessionCookieOptions(expiresAt: Date) {
 }
 
 export async function login(req: Request, res: Response) {
-  const { email, password } = req.body as LoginInput;
-  const { user, token, expiresAt } = await authService.login(email, password);
+  const { username, password } = req.body as LoginInput;
+  const { user, token, expiresAt } = await authService.login(username, password);
 
   res.cookie(SESSION_COOKIE_NAME, token, sessionCookieOptions(expiresAt));
 

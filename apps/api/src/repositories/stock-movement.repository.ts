@@ -12,6 +12,7 @@ export type StockMovementWriteData = {
   invoiceId?: string;
   reason?: string;
   notes?: string;
+  createdById: string;
 };
 
 export function createStockMovement(data: StockMovementWriteData, client: Client = prisma) {
@@ -40,7 +41,7 @@ export function findStockMovements(
       orderBy: { date: "desc" },
       skip: params.skip,
       take: params.take,
-      include: { product: true },
+      include: { product: true, createdBy: { select: { id: true, name: true } } },
     }),
     client.stockMovement.count({ where }),
   ]);

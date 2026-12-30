@@ -1,4 +1,7 @@
+import type { Prisma, PrismaClient } from "@prisma/client";
 import { prisma } from "../config/prisma";
+
+type Client = PrismaClient | Prisma.TransactionClient;
 
 export function findCompanySettings() {
   return prisma.companySettings.findFirst();
@@ -20,6 +23,7 @@ export function updateCompanySettings(
     logoUrl: string | null;
     invoicePrefix: string;
   },
+  client: Client = prisma,
 ) {
-  return prisma.companySettings.update({ where: { id }, data });
+  return client.companySettings.update({ where: { id }, data });
 }

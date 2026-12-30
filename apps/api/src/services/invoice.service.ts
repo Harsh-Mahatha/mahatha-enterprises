@@ -1,5 +1,6 @@
 import type { CreateInvoiceInput, ListInvoicesQuery, UpdateInvoiceInput } from "@mahatha/validation";
 import { calculateInvoice, validateInvoiceCalculation } from "@mahatha/calculations";
+import type { AuthUser } from "@mahatha/types";
 import { prisma } from "../config/prisma";
 import { AppError } from "../middleware/error-handler";
 import * as companySettingsService from "./company-settings.service";
@@ -9,6 +10,7 @@ import * as ledgerRepository from "../repositories/ledger.repository";
 import * as paymentRepository from "../repositories/payment.repository";
 import * as productRepository from "../repositories/product.repository";
 import * as stockMovementRepository from "../repositories/stock-movement.repository";
+import { diffFields, recordAudit } from "./audit.service";
 
 export async function listInvoices(query: ListInvoicesQuery) {
   const skip = (query.page - 1) * query.pageSize;
@@ -45,7 +47,7 @@ function computeInvoiceStatus(total: number, amountPaid: number): "PAID" | "PART
   return "PARTIAL";
 }
 
-export async function createInvoice(input: CreateInvoiceInput) {
+export async function createInvoice(input: CreateInvoiceInput, actor: AuthUser) {
   // Recalculate server-side — the client's numbers are never trusted for persistence.
   const calculation = calculateInvoice({
     items: input.items,
@@ -114,6 +116,7 @@ export async function createInvoice(input: CreateInvoiceInput) {
         amountPaid: input.paymentReceived,
         status,
         notes: input.notes,
+        createdById: actor.id,
       },
       tx,
     );
@@ -143,6 +146,7 @@ export async function createInvoice(input: CreateInvoiceInput) {
           balanceAfter: stockBalanceAfter,
           invoiceId: invoice.id,
           date: input.date,
+          createdById: actor.id,
         },
         tx,
       );
@@ -165,6 +169,7 @@ export async function createInvoice(input: CreateInvoiceInput) {
           amount: input.paymentReceived,
           mode: input.paymentMode!,
           date: input.date,
+          createdById: actor.id,
         },
         tx,
       );
@@ -203,6 +208,17 @@ export async function createInvoice(input: CreateInvoiceInput) {
       );
     }
 
+    await recordAudit(
+      actor,
+      {
+        action: "invoice.create",
+        entityType: "Invoice",
+        entityId: invoice.id,
+        summary: `Created invoice ${invoiceNumber} for ${customer.name} (₹${total.toFixed(2)})`,
+      },
+      tx,
+    );
+
     return invoice.id;
   }, {
     // The default 5s interactive-transaction timeout is tight for this
@@ -217,7 +233,7 @@ export async function createInvoice(input: CreateInvoiceInput) {
   return invoiceRepository.findInvoiceById(invoiceId);
 }
 
-export async function updateInvoice(id: string, input: UpdateInvoiceInput) {
+export async function updateInvoice(id: string, input: UpdateInvoiceInput, actor: AuthUser) {
   const existing = await invoiceRepository.findInvoiceById(id);
   if (!existing) {
     throw new AppError("Invoice not found.", 404, "NOT_FOUND");
@@ -291,6 +307,7 @@ export async function updateInvoice(id: string, input: UpdateInvoiceInput) {
             invoiceId: id,
             reason: "Invoice edited",
             date: input.date,
+            createdById: actor.id,
           },
           tx,
         );
@@ -366,6 +383,47 @@ export async function updateInvoice(id: string, input: UpdateInvoiceInput) {
           tx,
         );
       }
+
+      const describeItems = (items: { productId: string; quantity: unknown; unitPrice: unknown }[]) =>
+        items
+          .map((item) => {
+            const name =
+              products.get(item.productId)?.name ??
+              existing.items.find((old) => old.productId === item.productId)?.product.name;
+            return `${name} × ${Number(item.quantity)} @ ₹${Number(item.unitPrice)}`;
+          })
+          .sort()
+          .join(", ");
+      const describeDiscounts = (discounts: { amount: unknown }[]) =>
+        discounts.map((discount) => `₹${Number(discount.amount)}`).sort().join(", ");
+
+      await recordAudit(
+        actor,
+        {
+          action: "invoice.update",
+          entityType: "Invoice",
+          entityId: id,
+          summary: `Edited invoice ${existing.invoiceNumber}`,
+          changes: diffFields(
+            {
+              date: existing.date,
+              total: Number(existing.total),
+              items: describeItems(existing.items),
+              discounts: describeDiscounts(existing.discounts),
+              notes: existing.notes,
+            },
+            {
+              date: input.date,
+              total,
+              items: describeItems(input.items),
+              discounts: describeDiscounts(input.discounts),
+              notes: input.notes ?? null,
+            },
+            ["date", "total", "items", "discounts", "notes"],
+          ),
+        },
+        tx,
+      );
     },
     {
       maxWait: 10000,

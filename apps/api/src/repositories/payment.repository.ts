@@ -11,6 +11,7 @@ export type PaymentWriteData = {
   date: Date;
   reference?: string;
   notes?: string;
+  createdById: string;
 };
 
 export function createPayment(data: PaymentWriteData, client: Client = prisma) {
@@ -18,7 +19,7 @@ export function createPayment(data: PaymentWriteData, client: Client = prisma) {
 }
 
 export function findPaymentById(id: string, client: Client = prisma) {
-  return client.payment.findUnique({ where: { id } });
+  return client.payment.findUnique({ where: { id }, include: { customer: true, createdBy: { select: { id: true, name: true } } } });
 }
 
 export function findPayments(
@@ -33,7 +34,7 @@ export function findPayments(
       orderBy: { date: "desc" },
       skip: params.skip,
       take: params.take,
-      include: { customer: true },
+      include: { customer: true, createdBy: { select: { id: true, name: true } } },
     }),
     client.payment.count({ where }),
   ]);

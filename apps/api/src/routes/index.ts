@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { activityRouter } from "./activity.routes";
 import { authRouter } from "./auth.routes";
 import { customerRouter } from "./customer.routes";
 import { dashboardRouter } from "./dashboard.routes";
@@ -10,6 +11,7 @@ import { productRouter } from "./product.routes";
 import { reportsRouter } from "./reports.routes";
 import { settingsRouter } from "./settings.routes";
 import { unitRouter } from "./unit.routes";
+import { userRouter } from "./user.routes";
 
 export const apiRouter = Router();
 
@@ -24,3 +26,5 @@ apiRouter.use("/payments", paymentRouter);
 apiRouter.use("/invoices", invoiceRouter);
 apiRouter.use("/dashboard", dashboardRouter);
 apiRouter.use("/reports", reportsRouter);
+apiRouter.use("/users", userRouter);
+apiRouter.use("/activity", activityRouter);

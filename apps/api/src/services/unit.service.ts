@@ -1,7 +1,10 @@
 import type { CreateUnitInput } from "@mahatha/validation";
+import type { AuthUser } from "@mahatha/types";
+import { prisma } from "../config/prisma";
 import { AppError } from "../middleware/error-handler";
 import * as unitRepository from "../repositories/unit.repository";
 import { TtlCache } from "../utils/ttl-cache";
+import { recordAudit } from "./audit.service";
 
 type Unit = Awaited<ReturnType<typeof unitRepository.createUnit>>;
 
@@ -28,12 +31,20 @@ async function findUnitByName(name: string) {
   return units.find((unit) => unit.name.toLowerCase() === lowered) ?? unitRepository.findUnitByName(name);
 }
 
-export async function createUnit(input: CreateUnitInput) {
+export async function createUnit(input: CreateUnitInput, actor: AuthUser) {
   const existing = await findUnitByName(input.name);
   if (existing) {
     throw new AppError(`The unit "${existing.name}" already exists.`, 409, "DUPLICATE_VALUE");
   }
-  const unit = await unitRepository.createUnit(input.name);
+  const unit = await prisma.$transaction(async (tx) => {
+    const created = await unitRepository.createUnit(input.name, tx);
+    await recordAudit(
+      actor,
+      { action: "unit.create", entityType: "Unit", entityId: created.id, summary: `Added unit ${created.name}` },
+      tx,
+    );
+    return created;
+  });
   unitsCache.clear();
   return unit;
 }

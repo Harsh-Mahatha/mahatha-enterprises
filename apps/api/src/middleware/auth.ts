@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import type { AuthUser } from "@mahatha/types";
-import { SESSION_COOKIE_NAME } from "@mahatha/config";
+import { hasPermission, SESSION_COOKIE_NAME, type Permission } from "@mahatha/config";
 import { getSessionUser } from "../services/auth.service";
 import { AppError } from "./error-handler";
 
@@ -26,4 +26,15 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
   req.user = user;
   req.sessionToken = token;
   next();
+}
+
+/** Goes after requireAuth. */
+export function requirePermission(permission: Permission) {
+  return (req: Request, _res: Response, next: NextFunction) => {
+    if (!req.user || !hasPermission(req.user.role, permission)) {
+      next(new AppError("You don't have permission to do that.", 403, "FORBIDDEN"));
+      return;
+    }
+    next();
+  };
 }

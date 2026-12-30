@@ -17,6 +17,6 @@ export async function getPayment(req: Request<IdParams>, res: Response) {
 
 export async function createPayment(req: Request, res: Response) {
   const input = req.body as CreatePaymentInput;
-  const payment = await paymentService.createPayment(input);
+  const payment = await paymentService.createPayment(input, req.user!);
   res.status(201).json({ success: true, data: payment });
 }

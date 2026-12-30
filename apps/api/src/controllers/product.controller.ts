@@ -17,18 +17,18 @@ export async function getProduct(req: Request<IdParams>, res: Response) {
 
 export async function createProduct(req: Request, res: Response) {
   const input = req.body as CreateProductInput;
-  const product = await productService.createProduct(input);
+  const product = await productService.createProduct(input, req.user!);
   res.status(201).json({ success: true, data: product });
 }
 
 export async function updateProduct(req: Request<IdParams>, res: Response) {
   const input = req.body as UpdateProductInput;
-  const product = await productService.updateProduct(req.params.id, input);
+  const product = await productService.updateProduct(req.params.id, input, req.user!);
   res.json({ success: true, data: product });
 }
 
 export async function setProductActive(req: Request<IdParams>, res: Response) {
   const { active } = req.body as SetProductActiveInput;
-  const product = await productService.setProductActive(req.params.id, active);
+  const product = await productService.setProductActive(req.params.id, active, req.user!);
   res.json({ success: true, data: product });
 }

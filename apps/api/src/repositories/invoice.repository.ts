@@ -7,6 +7,7 @@ const invoiceInclude = {
   customer: true,
   items: { include: { product: true } },
   discounts: true,
+  createdBy: { select: { id: true, name: true } },
 } satisfies Prisma.InvoiceInclude;
 
 export type InvoiceCreateData = {
@@ -19,6 +20,7 @@ export type InvoiceCreateData = {
   amountPaid: number;
   status: InvoiceStatus;
   notes?: string;
+  createdById: string;
 };
 
 export function createInvoice(data: InvoiceCreateData, client: Client = prisma) {
@@ -116,7 +118,7 @@ export function findInvoices(
   return Promise.all([
     client.invoice.findMany({
       where,
-      include: { customer: true },
+      include: { customer: true, createdBy: { select: { id: true, name: true } } },
       orderBy: { date: "desc" },
       skip: params.skip,
       take: params.take,
