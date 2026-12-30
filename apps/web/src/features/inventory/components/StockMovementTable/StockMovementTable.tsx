@@ -51,6 +51,7 @@ function buildColumns(showProduct: boolean): DataTableColumn<StockMovement>[] {
     },
     { id: "reference", header: "Reference", cell: (row) => row.reason ?? "—" },
     { id: "notes", header: "Notes", cell: (row) => row.notes ?? "—" },
+    { id: "createdBy", header: "By", cell: (row) => row.createdBy?.name ?? "—" },
   );
 
   return columns;

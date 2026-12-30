@@ -1,10 +1,10 @@
 import type { AuthUser } from "@mahatha/types";
 import { apiRequest } from "./client";
 
-export function login(email: string, password: string) {
+export function login(username: string, password: string) {
   return apiRequest<{ user: AuthUser }>("/api/auth/login", {
     method: "POST",
-    body: { email, password },
+    body: { username, password },
   });
 }
 

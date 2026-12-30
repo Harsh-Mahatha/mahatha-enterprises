@@ -10,7 +10,7 @@ const ME_QUERY_KEY = ["auth", "me"] as const;
 type AuthContextValue = {
   user: AuthUser | null;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  login: (username: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
 };
@@ -40,8 +40,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   });
 
   const login = useCallback(
-    async (email: string, password: string) => {
-      const { user: loggedInUser } = await authService.login(email, password);
+    async (username: string, password: string) => {
+      const { user: loggedInUser } = await authService.login(username, password);
+      queryClient.clear();
       queryClient.setQueryData(ME_QUERY_KEY, loggedInUser);
     },
     [queryClient],
@@ -49,6 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     await authService.logout();
+    queryClient.clear();
     queryClient.setQueryData(ME_QUERY_KEY, null);
   }, [queryClient]);
 

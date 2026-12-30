@@ -86,7 +86,7 @@ export default function InvoiceDetailPage() {
       />
 
       <Card>
-        <CardContent className="grid gap-4 pt-6 sm:grid-cols-3">
+        <CardContent className="grid gap-4 pt-6 sm:grid-cols-4">
           <DescriptionItem label="Date">
             <DateDisplay value={invoice.date} />
           </DescriptionItem>
@@ -102,6 +102,7 @@ export default function InvoiceDetailPage() {
           <DescriptionItem label="Status">
             <Badge variant={statusVariant[invoice.status]}>{invoice.status}</Badge>
           </DescriptionItem>
+          <DescriptionItem label="Created by">{invoice.createdBy?.name ?? "—"}</DescriptionItem>
         </CardContent>
       </Card>
 

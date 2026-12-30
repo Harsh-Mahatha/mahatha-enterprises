@@ -28,6 +28,7 @@ const columns: DataTableColumn<Invoice>[] = [
     cell: (row) => <CurrencyDisplay value={Number(row.total)} />,
     className: "text-right",
   },
+  { id: "createdBy", header: "Created by", cell: (row) => row.createdBy?.name ?? "—" },
   {
     id: "status",
     header: "Status",

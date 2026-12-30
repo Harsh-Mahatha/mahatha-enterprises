@@ -38,8 +38,12 @@ export default function DashboardPage() {
       <PageHeader title="Dashboard" description="A quick look at today's business." />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <StatCard label="Today's sales" value={<CurrencyDisplay value={Number(data.todaysSales)} />} />
-        <StatCard label="Outstanding" value={<CurrencyDisplay value={Number(data.outstanding)} />} />
+        {data.todaysSales !== undefined ? (
+          <StatCard label="Today's sales" value={<CurrencyDisplay value={Number(data.todaysSales)} />} />
+        ) : null}
+        {data.outstanding !== undefined ? (
+          <StatCard label="Outstanding" value={<CurrencyDisplay value={Number(data.outstanding)} />} />
+        ) : null}
         <StatCard label="Customers" value={data.totalCustomers} href="/customers" />
         <StatCard
           label="Low stock"

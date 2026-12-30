@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { toast } from "@/components/ui/Toast";
 import { Heading } from "@/components/ui/Typography";
 import { DetailPageLayout } from "@/components/templates";
+import { useCan } from "@/features/auth/context";
 import { ProductForm, ProductSummary, type ProductFormValues } from "@/features/products";
 import { StockMovementTable } from "@/features/inventory";
 import { ApiError } from "@/services/api/client";
@@ -19,6 +20,7 @@ import * as inventoryService from "@/services/api/inventory";
 export default function ProductDetailPage() {
   const { id: productId } = useParams<{ id: string }>();
   const queryClient = useQueryClient();
+  const can = useCan();
 
   const {
     data: product,
@@ -95,13 +97,15 @@ export default function ProductDetailPage() {
               <Button variant="outline" onClick={() => setEditing(true)}>
                 Edit
               </Button>
-              <Button
-                variant={product.active ? "destructive" : "outline"}
-                onClick={() => (product.active ? setConfirmOpen(true) : statusMutation.mutate(true))}
-                loading={statusMutation.isPending}
-              >
-                {product.active ? "Deactivate" : "Activate"}
-              </Button>
+              {can("product:status") ? (
+                <Button
+                  variant={product.active ? "destructive" : "outline"}
+                  onClick={() => (product.active ? setConfirmOpen(true) : statusMutation.mutate(true))}
+                  loading={statusMutation.isPending}
+                >
+                  {product.active ? "Deactivate" : "Activate"}
+                </Button>
+              ) : null}
             </>
           )
         }
