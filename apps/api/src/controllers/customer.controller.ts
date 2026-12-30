@@ -5,6 +5,8 @@ import type {
   SetCustomerActiveInput,
   UpdateCustomerInput,
 } from "@mahatha/validation";
+import type { ImportRowsInput } from "@mahatha/validation";
+import * as importService from "../services/import.service";
 import * as customerService from "../services/customer.service";
 
 type IdParams = { id: string };
@@ -36,4 +38,9 @@ export async function setCustomerActive(req: Request<IdParams>, res: Response) {
   const { active } = req.body as SetCustomerActiveInput;
   const customer = await customerService.setCustomerActive(req.params.id, active, req.user!);
   res.json({ success: true, data: customer });
+}
+
+export async function importCustomers(req: Request, res: Response) {
+  const result = await importService.importCustomers(req.body as ImportRowsInput, req.user!);
+  res.json({ success: true, data: result });
 }

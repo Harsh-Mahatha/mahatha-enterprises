@@ -15,6 +15,9 @@ import { Pagination } from "@/components/tables/Pagination";
 import { CustomerSelect } from "@/features/customers";
 import { DateRangeFilter, ReportSummary } from "@/features/reports";
 import * as reportsService from "@/services/api/reports";
+import { ExportButton } from "@/components/excel";
+import { invoiceColumns } from "@/lib/excel/columns";
+import { downloadExcel, fetchAll } from "@/lib/excel/workbook";
 
 const PAGE_SIZE = 20;
 
@@ -68,7 +71,28 @@ export default function SalesReportPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Sales report" description="Invoices over a date range, filterable by customer." />
+      <PageHeader
+        title="Sales report"
+        description="Invoices over a date range, filterable by customer."
+        actions={
+          <ExportButton
+            onExport={async () =>
+              downloadExcel(
+                "sales-report",
+                invoiceColumns,
+                await fetchAll((params) =>
+                  reportsService.getSalesReport({
+                    dateFrom: dateRange.dateFrom || undefined,
+                    dateTo: dateRange.dateTo || undefined,
+                    customerId: customerId || undefined,
+                    ...params,
+                  }),
+                ),
+              )
+            }
+          />
+        }
+      />
 
       <Toolbar>
         <DateRangeFilter

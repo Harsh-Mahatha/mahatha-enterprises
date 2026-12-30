@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   createProductSchema,
   idParamSchema,
+  importRowsSchema,
   listProductsQuerySchema,
   setProductActiveSchema,
   updateProductSchema,
@@ -16,6 +17,7 @@ productRouter.use(requireAuth);
 
 productRouter.get("/", validateQuery(listProductsQuerySchema), productController.listProducts);
 productRouter.post("/", validateBody(createProductSchema), productController.createProduct);
+productRouter.post("/import", validateBody(importRowsSchema), productController.importProducts);
 productRouter.get("/:id", validateParams(idParamSchema), productController.getProduct);
 productRouter.patch(
   "/:id",

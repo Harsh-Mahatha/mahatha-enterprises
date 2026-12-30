@@ -16,7 +16,7 @@ export function findCustomers(params: { search?: string; skip: number; take: num
   return Promise.all([
     client.customer.findMany({
       where,
-      orderBy: { name: "asc" },
+      orderBy: [{ name: "asc" }, { id: "asc" }],
       skip: params.skip,
       take: params.take,
     }),
@@ -57,4 +57,8 @@ export function updateCustomer(
 
 export function setCustomerActive(id: string, active: boolean, client: Client = prisma) {
   return client.customer.update({ where: { id }, data: { active } });
+}
+
+export function createCustomers(data: Prisma.CustomerCreateManyInput[], client: Client = prisma) {
+  return client.customer.createManyAndReturn({ data });
 }

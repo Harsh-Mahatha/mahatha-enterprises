@@ -9,6 +9,9 @@ import { Pagination } from "@/components/tables/Pagination";
 import { ProductSelect, StockMovementTable } from "@/features/inventory";
 import { DateRangeFilter } from "@/features/reports";
 import * as reportsService from "@/services/api/reports";
+import { ExportButton } from "@/components/excel";
+import { stockMovementColumns } from "@/lib/excel/columns";
+import { downloadExcel, fetchAll } from "@/lib/excel/workbook";
 
 const PAGE_SIZE = 20;
 
@@ -32,7 +35,28 @@ export default function StockMovementReportPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Stock movement report" description="Every stock entry, sale, and adjustment over a date range." />
+      <PageHeader
+        title="Stock movement report"
+        description="Every stock entry, sale, and adjustment over a date range."
+        actions={
+          <ExportButton
+            onExport={async () =>
+              downloadExcel(
+                "stock-movements",
+                stockMovementColumns,
+                await fetchAll((params) =>
+                  reportsService.getStockMovementReport({
+                    dateFrom: dateRange.dateFrom || undefined,
+                    dateTo: dateRange.dateTo || undefined,
+                    productId: productId || undefined,
+                    ...params,
+                  }),
+                ),
+              )
+            }
+          />
+        }
+      />
 
       <Toolbar>
         <DateRangeFilter

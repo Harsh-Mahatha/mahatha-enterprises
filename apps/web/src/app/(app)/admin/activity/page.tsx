@@ -11,6 +11,9 @@ import { DataTable, type DataTableColumn } from "@/components/tables/DataTable";
 import { Pagination } from "@/components/tables/Pagination";
 import { RequirePermission } from "@/features/auth/components";
 import * as userService from "@/services/api/users";
+import { ExportButton } from "@/components/excel";
+import { activityColumns } from "@/lib/excel/columns";
+import { downloadExcel, fetchAll } from "@/lib/excel/workbook";
 
 const PAGE_SIZE = 30;
 const ALL = "all";
@@ -56,6 +59,17 @@ function ActivityView() {
     <ListPageLayout
       title="Activity log"
       description="Who changed what, newest first."
+      actions={
+        <ExportButton
+          onExport={async () =>
+            downloadExcel(
+              "activity-log",
+              activityColumns,
+              await fetchAll((params) => userService.listActivity({ ...params, userId: userId === ALL ? undefined : userId })),
+            )
+          }
+        />
+      }
       toolbar={
         <Toolbar>
           <div className="w-56">

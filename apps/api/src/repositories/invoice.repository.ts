@@ -119,7 +119,7 @@ export function findInvoices(
     client.invoice.findMany({
       where,
       include: { customer: true, createdBy: { select: { id: true, name: true } } },
-      orderBy: { date: "desc" },
+      orderBy: [{ date: "desc" }, { id: "asc" }],
       skip: params.skip,
       take: params.take,
     }),

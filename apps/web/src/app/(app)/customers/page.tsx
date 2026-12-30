@@ -13,6 +13,10 @@ import { ListPageLayout } from "@/components/templates";
 import { CustomerTable } from "@/features/customers";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import * as customerService from "@/services/api/customers";
+import { ExportButton, ImportDialog } from "@/components/excel";
+import { customerColumns } from "@/lib/excel/columns";
+import { customerImportFields } from "@/lib/excel/import-fields";
+import { downloadExcel, fetchAll } from "@/lib/excel/workbook";
 
 const PAGE_SIZE = 20;
 
@@ -32,12 +36,24 @@ export default function CustomersPage() {
       title="Customers"
       description="Manage the people and businesses you sell to."
       actions={
-        <Button asChild>
-          <Link href="/customers/new">
-            <Plus />
-            Add customer
-          </Link>
-        </Button>
+        <>
+          <ImportDialog noun="customers" fields={customerImportFields} importRows={customerService.importCustomers} />
+          <ExportButton
+            onExport={async () =>
+              downloadExcel(
+                "customers",
+                customerColumns,
+                await fetchAll((params) => customerService.listCustomers({ search: debouncedSearch, ...params })),
+              )
+            }
+          />
+          <Button asChild>
+            <Link href="/customers/new">
+              <Plus />
+              Add customer
+            </Link>
+          </Button>
+        </>
       }
       toolbar={
         <Toolbar>

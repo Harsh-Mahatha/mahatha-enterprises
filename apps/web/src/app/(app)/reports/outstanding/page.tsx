@@ -9,6 +9,9 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { DataTable, type DataTableColumn } from "@/components/tables/DataTable";
 import { ReportSummary } from "@/features/reports";
 import * as reportsService from "@/services/api/reports";
+import { ExportButton } from "@/components/excel";
+import { outstandingColumns } from "@/lib/excel/columns";
+import { downloadExcel } from "@/lib/excel/workbook";
 
 const columns: DataTableColumn<OutstandingReportItem>[] = [
   { id: "customer", header: "Customer", cell: (row) => row.customerName },
@@ -30,7 +33,17 @@ export default function OutstandingReportPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Outstanding report" description="Customers who currently owe money, highest first." />
+      <PageHeader
+        title="Outstanding report"
+        description="Customers who currently owe money, highest first."
+        actions={
+          <ExportButton
+            onExport={async () =>
+              downloadExcel("outstanding-report", outstandingColumns, (await reportsService.getOutstandingReport()).items)
+            }
+          />
+        }
+      />
 
       {error ? (
         <ErrorState description="Could not load the outstanding report." onRetry={() => refetch()} />

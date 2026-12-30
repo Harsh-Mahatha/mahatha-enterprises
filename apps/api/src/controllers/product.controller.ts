@@ -1,5 +1,7 @@
 import type { Request, Response } from "express";
 import type { CreateProductInput, ListProductsQuery, SetProductActiveInput, UpdateProductInput } from "@mahatha/validation";
+import type { ImportRowsInput } from "@mahatha/validation";
+import * as importService from "../services/import.service";
 import * as productService from "../services/product.service";
 
 type IdParams = { id: string };
@@ -31,4 +33,9 @@ export async function setProductActive(req: Request<IdParams>, res: Response) {
   const { active } = req.body as SetProductActiveInput;
   const product = await productService.setProductActive(req.params.id, active, req.user!);
   res.json({ success: true, data: product });
+}
+
+export async function importProducts(req: Request, res: Response) {
+  const result = await importService.importProducts(req.body as ImportRowsInput, req.user!);
+  res.json({ success: true, data: result });
 }

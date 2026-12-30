@@ -14,6 +14,9 @@ import { RequirePermission } from "@/features/auth/components";
 import { useAuth } from "@/features/auth/context";
 import { ResetPasswordModal, UserFormModal } from "@/features/users";
 import * as userService from "@/services/api/users";
+import { ExportButton } from "@/components/excel";
+import { userColumns } from "@/lib/excel/columns";
+import { downloadExcel } from "@/lib/excel/workbook";
 
 type Dialog = { type: "create" } | { type: "edit" | "password"; user: ManagedUser } | null;
 
@@ -62,10 +65,13 @@ function UsersView() {
       title="Users"
       description="Who can sign in, and what they can do."
       actions={
-        <Button onClick={() => setDialog({ type: "create" })}>
-          <Plus />
-          Add user
-        </Button>
+        <>
+          <ExportButton onExport={async () => downloadExcel("users", userColumns, await userService.listUsers())} />
+          <Button onClick={() => setDialog({ type: "create" })}>
+            <Plus />
+            Add user
+          </Button>
+        </>
       }
     >
       {error ? (

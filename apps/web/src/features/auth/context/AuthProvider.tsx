@@ -39,20 +39,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     staleTime: Infinity,
   });
 
-  const login = useCallback(
-    async (username: string, password: string) => {
-      const { user: loggedInUser } = await authService.login(username, password);
-      queryClient.clear();
-      queryClient.setQueryData(ME_QUERY_KEY, loggedInUser);
+  // Drops the previous user's data and publishes the new user. The "me" query
+  // must stay in the cache: queryClient.clear() would remove it from under the
+  // subscription above, leaving the old user (and their sidebar) on screen.
+  const switchUser = useCallback(
+    async (nextUser: AuthUser | null) => {
+      // A "me" request still in flight must not overwrite the new user.
+      await queryClient.cancelQueries({ queryKey: ME_QUERY_KEY });
+      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== ME_QUERY_KEY[0] });
+      queryClient.setQueryData(ME_QUERY_KEY, nextUser);
     },
     [queryClient],
   );
 
+  const login = useCallback(
+    async (username: string, password: string) => {
+      const { user: loggedInUser } = await authService.login(username, password);
+      await switchUser(loggedInUser);
+    },
+    [switchUser],
+  );
+
   const logout = useCallback(async () => {
     await authService.logout();
-    queryClient.clear();
-    queryClient.setQueryData(ME_QUERY_KEY, null);
-  }, [queryClient]);
+    await switchUser(null);
+  }, [switchUser]);
 
   const refresh = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: ME_QUERY_KEY });

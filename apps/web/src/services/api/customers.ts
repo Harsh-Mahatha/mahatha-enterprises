@@ -1,4 +1,4 @@
-import type { Customer, PaginatedData } from "@mahatha/types";
+import type { ImportResult, Customer, PaginatedData } from "@mahatha/types";
 import { apiRequest, buildQuery } from "./client";
 
 export type ListCustomersParams = {
@@ -40,4 +40,8 @@ export function updateCustomer(id: string, input: UpdateCustomerInput) {
 
 export function setCustomerActive(id: string, active: boolean) {
   return apiRequest<Customer>(`/api/customers/${id}/status`, { method: "PATCH", body: { active } });
+}
+
+export function importCustomers(rows: { row: number; values: Record<string, string> }[]) {
+  return apiRequest<ImportResult>("/api/customers/import", { method: "POST", body: { rows } });
 }

@@ -11,7 +11,11 @@ export function findAuditLogs(params: { userId?: string; skip: number; take: num
   const where: Prisma.AuditLogWhereInput = params.userId ? { userId: params.userId } : {};
 
   return Promise.all([
-    client.auditLog.findMany({ where, orderBy: { createdAt: "desc" }, skip: params.skip, take: params.take }),
+    client.auditLog.findMany({ where, orderBy: [{ createdAt: "desc" }, { id: "asc" }], skip: params.skip, take: params.take }),
     client.auditLog.count({ where }),
   ]);
+}
+
+export function createAuditLogs(data: Prisma.AuditLogCreateManyInput[], client: Client = prisma) {
+  return client.auditLog.createMany({ data });
 }
