@@ -4,7 +4,8 @@ In-house invoicing, customer ledger, sales, and stock management application.
 
 ## Features (V1)
 
-- **Authentication** — login, logout, change password (server-side sessions, not JWT)
+- **Authentication** — username login and logout (server-side sessions, not JWT)
+- **Roles and admin panel** — Admin, Manager and Staff, user management, activity log
 - **Company settings** — business details used on invoices
 - **Customers** — CRUD, deactivation, opening balances
 - **Customer ledger** — opening balance, invoice, and payment entries with a running balance
@@ -63,21 +64,42 @@ Never commit a real `.env` file.
 
 ## Database setup
 
-1. Make sure PostgreSQL is running and `DATABASE_URL` in `.env` points to it.
-2. Run migrations: `npm run db:migrate`
-3. Seed development data: `npm run db:seed`
+Development uses a local Supabase database (needs Docker Desktop running).
+Never point your development `.env` at production.
 
-Prisma 7 reads connection/schema/migration config from `prisma.config.ts` at
-the repo root rather than from `schema.prisma`. `apps/api` connects at
-runtime through `@prisma/adapter-pg` (see `apps/api/src/config/prisma.ts`) —
-a driver adapter is required in Prisma 7, there is no default connection
-string handling in the generated client.
+```bash
+npm run db:start    # start local Supabase (Postgres on port 54322)
+npm run db:deploy   # apply migrations
+npm run db:seed     # sample data; deletes everything first, local only
+npm run db:stop     # stop it when you're done
+```
 
-Seeding (`npm run db:seed`) resets and repopulates: a `Mahatha Enterprises`
-`CompanySettings` row, three customers (ABC Traders, XYZ Distributors, Rahul
-Kumar) with opening-balance ledger entries, and three products (Product A/B/C)
-with initial stock movements — Product C is seeded at its minimum stock level
-to exercise the low-stock case.
+Use the `DATABASE_URL` from `.env.example`. Prisma 7 reads its schema and
+migration config from `prisma.config.ts`.
+
+## Deploying roles and the activity log
+
+1. Back up the production database.
+2. With `DATABASE_URL` set to production for these commands only, run
+   `npm run db:deploy`, then `npm run admin:create`.
+3. Deploy the API and web app. Sign in as the super admin and add your staff
+   under **Users**.
+
+Existing accounts become Admins, with the part of their email before `@` as the
+username.
+
+## Roles
+
+| | Admin | Manager | Staff |
+| --- | :-: | :-: | :-: |
+| Stock entry, products, invoices, customers, payments | yes | yes | yes |
+| Stock adjustment, activate/deactivate products | yes | yes | no |
+| Dashboard sales and outstanding totals, reports | yes | yes | no |
+| Company settings, users, activity log | yes | no | no |
+| Change own password | yes | no | no |
+
+Only the super admin manages Admin accounts. The permissions live in
+`packages/config/src/permissions.ts`.
 
 ## Authentication
 
@@ -89,8 +111,8 @@ cookie-presence check to redirect signed-out visitors to `/login`; the
 Express `requireAuth` middleware is the actual authority on every API
 request.
 
-Seeded dev login: `admin@mahathaenterprises.example` / `password123` (see
-`npm run db:seed` output).
+Sign in with a username (or the email of an older account). The seeded dev
+super admin is `admin` / `password123`.
 
 ## Prisma commands
 
