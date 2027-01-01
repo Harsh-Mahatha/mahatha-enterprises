@@ -5,7 +5,7 @@ export default function ChangePasswordPage() {
   return (
     <RequirePermission permission="password:change">
       <div className="flex flex-col gap-6">
-        <PageHeader title="Change password" description="Update the password used to sign in." />
+        <PageHeader title="Change password" />
         <ChangePasswordForm />
       </div>
     </RequirePermission>

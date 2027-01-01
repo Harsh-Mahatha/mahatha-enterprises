@@ -34,7 +34,6 @@ export default function CustomersPage() {
   return (
     <ListPageLayout
       title="Customers"
-      description="Manage the people and businesses you sell to."
       actions={
         <>
           <ImportDialog noun="customers" fields={customerImportFields} importRows={customerService.importCustomers} />

@@ -64,8 +64,12 @@ export function DataTable<T>({
           {data.map((row) => (
             <TableRow
               key={rowKey(row)}
+              tabIndex={onRowClick ? 0 : undefined}
+              onKeyDown={(event) => {
+                if (event.target === event.currentTarget && event.key === "Enter") onRowClick?.(row);
+              }}
               onClick={onRowClick ? () => onRowClick(row) : undefined}
-              className={cn(onRowClick && "cursor-pointer")}
+              className={cn(onRowClick && "cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&>td:first-child]:font-semibold")}
             >
               {columns.map((column) => (
                 <TableCell key={column.id} className={column.className}>

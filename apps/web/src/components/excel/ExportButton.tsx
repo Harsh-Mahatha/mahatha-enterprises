@@ -25,7 +25,7 @@ export function ExportButton({ onExport }: ExportButtonProps) {
   }
 
   return (
-    <Button variant="outline" onClick={handleClick} loading={busy}>
+    <Button variant="ghost" className="px-2 text-muted-foreground sm:px-3" onClick={handleClick} loading={busy}>
       {busy ? null : <Download />}
       Export Excel
     </Button>

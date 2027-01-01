@@ -112,7 +112,7 @@ export function ImportDialog(props: ImportDialogProps) {
   return (
     <Modal>
       <ModalTrigger asChild>
-        <Button variant="outline">
+        <Button variant="ghost" className="px-2 text-muted-foreground sm:px-3">
           <Upload />
           Import Excel
         </Button>

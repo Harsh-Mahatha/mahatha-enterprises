@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
-import { RefreshIcon as Loader2 } from "@solar-icons/react/linear/refresh";
+import { RefreshIcon } from "@solar-icons/react/linear/refresh";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
@@ -50,7 +50,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           children
         ) : (
           <>
-            {loading ? <Loader2 className="animate-spin" /> : null}
+            {loading ? <RefreshIcon className="animate-spin" /> : null}
             {children}
           </>
         )}

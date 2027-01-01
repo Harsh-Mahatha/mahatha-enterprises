@@ -13,8 +13,8 @@ export type CustomerTableProps = {
 
 const columns: DataTableColumn<Customer>[] = [
   { id: "name", header: "Name", cell: (row) => row.name },
-  { id: "phone", header: "Phone", cell: (row) => row.phone ?? "—" },
-  { id: "email", header: "Email", cell: (row) => row.email ?? "—" },
+  { id: "phone", header: "Phone", cell: (row) => row.phone ?? "N/A" },
+  { id: "email", header: "Email", cell: (row) => row.email ?? "N/A" },
   {
     id: "openingBalance",
     header: "Opening balance",
@@ -40,7 +40,6 @@ export function CustomerTable({ customers, loading }: CustomerTableProps) {
       rowKey={(row) => row.id}
       loading={loading}
       emptyTitle="No customers yet."
-      emptyDescription="Add your first customer to get started."
       onRowClick={(row) => router.push(`/customers/${row.id}`)}
     />
   );

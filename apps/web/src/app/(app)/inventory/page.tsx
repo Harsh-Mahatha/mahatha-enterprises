@@ -51,7 +51,6 @@ export default function InventoryPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Inventory"
-        description="Current stock levels and stock movement history."
         actions={
           <>
             {/* Exports whichever tab is open. */}

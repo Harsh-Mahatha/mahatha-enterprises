@@ -52,7 +52,7 @@ export default function DashboardPage() {
           <div className={cn("grid gap-5", hasFinancials && "lg:grid-cols-[1.5fr_1fr]")}>
             {hasFinancials && (
               <dl className="relative isolate flex flex-col justify-center gap-5 overflow-hidden rounded-xl bg-navy p-6 text-white lg:px-8 dark:border">
-                <svg aria-hidden="true" fill="none" viewBox="0 0 210 210" className="absolute inset-y-0 -right-8 -z-10 h-full w-auto opacity-40 sm:right-0 sm:opacity-100">
+                <svg aria-hidden="true" fill="none" viewBox="0 0 210 210" className="absolute inset-y-0 -right-8 -z-10 h-full w-auto opacity-40 sm:right-0 sm:opacity-100 [mask-image:linear-gradient(to_right,transparent,black_24%)]">
                   <defs>
                     <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
                       <path d="M22 0H0V22" stroke="#e4eaf0" strokeOpacity=".19" />
@@ -89,7 +89,7 @@ export default function DashboardPage() {
             )}
             <div className={cn(
               "flex flex-col divide-y overflow-hidden rounded-xl border bg-card",
-              !hasFinancials && "lg:flex-row lg:divide-x lg:divide-y-0",
+              !hasFinancials && "xl:flex-row xl:divide-x xl:divide-y-0",
             )}>
               <StatCard icon={BillListIcon} label="Today’s invoices" value={data.todaysInvoiceCount} href="/invoices" />
               <StatCard icon={UsersGroupRoundedIcon} label="Active customers" value={data.totalCustomers} href="/customers" />

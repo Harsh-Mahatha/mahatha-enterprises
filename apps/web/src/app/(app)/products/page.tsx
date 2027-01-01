@@ -34,7 +34,6 @@ export default function ProductsPage() {
   return (
     <ListPageLayout
       title="Products"
-      description="Manage what you sell and their selling prices."
       actions={
         <>
           <ImportDialog noun="products" fields={productImportFields} importRows={productService.importProducts} />

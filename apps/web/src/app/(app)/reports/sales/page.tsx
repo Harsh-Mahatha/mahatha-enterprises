@@ -29,7 +29,7 @@ const statusVariant: Record<InvoiceStatus, "success" | "warning" | "error"> = {
 
 const columns: DataTableColumn<Invoice>[] = [
   { id: "invoiceNumber", header: "Invoice", cell: (row) => row.invoiceNumber },
-  { id: "customer", header: "Customer", cell: (row) => row.customer?.name ?? "—" },
+  { id: "customer", header: "Customer", cell: (row) => row.customer?.name ?? "Not set" },
   { id: "date", header: "Date", cell: (row) => <DateDisplay value={row.date} /> },
   { id: "total", header: "Total", cell: (row) => <CurrencyDisplay value={Number(row.total)} />, className: "text-right" },
   {
@@ -73,7 +73,7 @@ export default function SalesReportPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Sales report"
-        description="Invoices over a date range, filterable by customer."
+        description="Sales by date and customer."
         actions={
           <ExportButton
             onExport={async () =>

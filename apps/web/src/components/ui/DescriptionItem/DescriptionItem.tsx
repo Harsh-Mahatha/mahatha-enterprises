@@ -10,8 +10,8 @@ export type DescriptionItemProps = {
 export function DescriptionItem({ label, children, className }: DescriptionItemProps) {
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</span>
-      <span className="text-sm">{children}</span>
+      <span className="text-[13px] font-medium text-muted-foreground">{label}</span>
+      <span className="text-sm font-semibold [overflow-wrap:anywhere]">{children}</span>
     </div>
   );
 }

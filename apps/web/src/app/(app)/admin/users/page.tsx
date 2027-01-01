@@ -63,7 +63,6 @@ function UsersView() {
   return (
     <ListPageLayout
       title="Users"
-      description="Who can sign in, and what they can do."
       actions={
         <>
           <ExportButton onExport={async () => downloadExcel("users", userColumns, await userService.listUsers())} />

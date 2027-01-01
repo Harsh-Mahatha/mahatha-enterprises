@@ -36,8 +36,8 @@ function NewPaymentPageContent() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader title="Record payment" description="Record money received from a customer." />
+    <div className="flex max-w-3xl flex-col gap-6">
+      <PageHeader title="Record payment" />
       <PaymentForm
         initialCustomerId={initialCustomerId}
         onSubmit={(values) => {

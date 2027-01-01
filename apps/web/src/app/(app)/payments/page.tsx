@@ -31,7 +31,7 @@ function PaymentsPageContent() {
   return (
     <ListPageLayout
       title="Payments"
-      description={customerId ? "Payment history for this customer." : "All recorded payments."}
+      description={customerId ? "Payment history for this customer." : undefined}
       actions={
         <>
           <ExportButton

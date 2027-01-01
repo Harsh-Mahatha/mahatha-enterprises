@@ -63,7 +63,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-black/50 md:hidden" />
-        <DialogPrimitive.Content className="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-card md:hidden">
+        <DialogPrimitive.Content aria-describedby={undefined} className="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-card md:hidden">
           <DialogPrimitive.Title className="sr-only">Navigation</DialogPrimitive.Title>
           <div className="flex h-[4.5rem] shrink-0 items-center justify-between border-b border-border px-4">
             <Link href="/dashboard" aria-label="Zittbooks home" onClick={() => onOpenChange(false)}><Brand className="block w-40" /></Link>

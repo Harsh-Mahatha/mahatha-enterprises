@@ -27,7 +27,7 @@ function buildColumns(showProduct: boolean): DataTableColumn<StockMovement>[] {
   ];
 
   if (showProduct) {
-    columns.push({ id: "product", header: "Product", cell: (row) => row.product?.name ?? "—" });
+    columns.push({ id: "product", header: "Product", cell: (row) => row.product?.name ?? "N/A" });
   }
 
   columns.push(
@@ -49,9 +49,9 @@ function buildColumns(showProduct: boolean): DataTableColumn<StockMovement>[] {
       },
       className: "text-right",
     },
-    { id: "reference", header: "Reference", cell: (row) => row.reason ?? "—" },
-    { id: "notes", header: "Notes", cell: (row) => row.notes ?? "—" },
-    { id: "createdBy", header: "By", cell: (row) => row.createdBy?.name ?? "—" },
+    { id: "reference", header: "Reference", cell: (row) => row.reason ?? "N/A" },
+    { id: "notes", header: "Notes", cell: (row) => row.notes ?? "N/A" },
+    { id: "createdBy", header: "By", cell: (row) => row.createdBy?.name ?? "N/A" },
   );
 
   return columns;

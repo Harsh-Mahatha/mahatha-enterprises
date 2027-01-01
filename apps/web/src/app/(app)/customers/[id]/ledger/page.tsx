@@ -47,8 +47,7 @@ export default function CustomerLedgerPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title={`${data.customer.name} — Ledger`}
-        description="Opening balance, invoices, and payments for this customer."
+        title={`${data.customer.name} · Ledger`}
         actions={
           <>
             <ExportButton

@@ -53,7 +53,7 @@ function InvoicesPageContent() {
   return (
     <ListPageLayout
       title="Invoices"
-      description={customerId ? "Invoices for this customer." : "All sales invoices."}
+      description={customerId ? "Invoices for this customer." : undefined}
       actions={
         <>
           <ExportButton
@@ -75,7 +75,7 @@ function InvoicesPageContent() {
           <Button asChild>
             <Link href="/invoices/new">
               <Plus />
-              Create invoice
+              New invoice
             </Link>
           </Button>
         </>
@@ -83,7 +83,7 @@ function InvoicesPageContent() {
       toolbar={
         <Toolbar>
           <SearchInput
-            placeholder="Search by invoice number or customer..."
+            placeholder="Invoice number or customer"
             value={search}
             onChange={(event) => {
               setSearch(event.target.value);

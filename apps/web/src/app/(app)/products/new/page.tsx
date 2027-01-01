@@ -30,8 +30,8 @@ export default function NewProductPage() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader title="Add product" description="Create a new product record." />
+    <div className="flex max-w-3xl flex-col gap-6">
+      <PageHeader title="Add product" />
       <ProductForm
         onSubmit={(values) => {
           setError(null);

@@ -209,7 +209,7 @@ export default function StyleGuidePage() {
             <Text variant="small">Empty</Text>
             <EmptyState
               title="No customers yet."
-              description="Add your first customer to get started."
+              description="Add your first customer here."
               action={<Button size="sm"><Plus />Add customer</Button>}
             />
           </div>

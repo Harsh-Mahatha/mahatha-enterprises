@@ -96,11 +96,11 @@ body {
   color: var(--foreground);
 }
 
-* {
-  border-color: var(--border);
-}
-
 @layer base {
+  * {
+    border-color: var(--border);
+  }
+
   button:enabled,
   [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
@@ -118,8 +118,8 @@ body {
   }
 
   /* Printed output is always black-on-white, regardless of the viewer's
-     light/dark preference — PrintableInvoice sets its own colors explicitly,
-     this is just a safety net against anything else leaking through. */
+     light/dark preference. PrintableInvoice sets its own colors explicitly.
+     This is just a safety net against anything else leaking through. */
   html,
   body {
     background: #ffffff !important;

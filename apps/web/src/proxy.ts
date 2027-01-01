@@ -4,7 +4,7 @@ import { SESSION_COOKIE_NAME } from "@mahatha/config";
 
 // Optimistic route guard only: it checks whether the session cookie is
 // present, not whether it's still valid. The API's requireAuth middleware is
-// the real authority — this just avoids a flash of protected UI before that
+// the real authority. This just avoids a flash of protected UI before that
 // check happens, per Next.js's own guidance for Proxy-based auth checks.
 const PUBLIC_PATHS = ["/login"];
 

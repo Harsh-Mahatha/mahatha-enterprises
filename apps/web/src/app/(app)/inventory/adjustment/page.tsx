@@ -34,7 +34,7 @@ export default function StockAdjustmentPage() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex max-w-3xl flex-col gap-6">
       <PageHeader title="Stock adjustment" description="Correct the system stock after a physical count." />
       <StockAdjustmentForm
         onSubmit={(values) => {

@@ -97,13 +97,13 @@ export default function InvoiceDetailPage() {
                 {invoice.customer.name}
               </Link>
             ) : (
-              "—"
+              "Not set"
             )}
           </DescriptionItem>
           <DescriptionItem label="Status">
             <Badge variant={statusVariant[invoice.status]}>{invoice.status}</Badge>
           </DescriptionItem>
-          <DescriptionItem label="Created by">{invoice.createdBy?.name ?? "—"}</DescriptionItem>
+          <DescriptionItem label="Created by">{invoice.createdBy?.name ?? "Not set"}</DescriptionItem>
         </CardContent>
       </Card>
 
@@ -121,7 +121,7 @@ export default function InvoiceDetailPage() {
           <TableBody>
             {(invoice.items ?? []).map((item) => (
               <TableRow key={item.id}>
-                <TableCell>{item.product?.name ?? "—"}</TableCell>
+                <TableCell>{item.product?.name ?? "Not set"}</TableCell>
                 <TableCell>{item.quantity}</TableCell>
                 <TableCell className="text-right">
                   <CurrencyDisplay value={Number(item.mrp)} />
