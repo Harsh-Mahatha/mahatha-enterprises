@@ -6,6 +6,7 @@ import { KeyIcon as KeyRound } from "@solar-icons/react/linear/key";
 import { LogoutIcon as LogOut } from "@solar-icons/react/linear/logout";
 import { HamburgerMenuIcon as Menu } from "@solar-icons/react/linear/hamburger-menu";
 import { AltArrowDownIcon } from "@solar-icons/react/linear/alt-arrow-down";
+import { InfoCircleIcon } from "@solar-icons/react/linear/info-circle";
 import { CalendarIcon } from "@solar-icons/react/linear/calendar";
 import { Brand } from "@/components/Brand";
 import { AppBreadcrumbs } from "@/components/layout/AppBreadcrumbs";
@@ -89,6 +90,12 @@ export function Header({ onMenuClick }: HeaderProps) {
               </Link>
             </DropdownItem>
           ) : null}
+          <DropdownItem asChild>
+            <a href="/credits.txt" target="_blank" rel="noreferrer">
+              <InfoCircleIcon className="size-4" />
+              Design credits
+            </a>
+          </DropdownItem>
           <DropdownItem onSelect={handleLogout} className="text-destructive">
             <LogOut className="size-4" />
             Log out
