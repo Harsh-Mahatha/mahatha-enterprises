@@ -1,0 +1,9 @@
+services:
+  api:
+    image: ${API_IMAGE:?Set API_IMAGE to the image for this deployment}
+    restart: unless-stopped
+    env_file:
+      - /opt/zittbooks/api.env
+    ports:
+      - "127.0.0.1:4000:4000"
+    stop_grace_period: 30s

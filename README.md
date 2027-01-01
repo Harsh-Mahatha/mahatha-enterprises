@@ -58,9 +58,13 @@ cp .env.example .env
 | `PORT` | apps/api | Port the Express server listens on (default `4000`) |
 | `NODE_ENV` | apps/api | `development` / `production` |
 | `WEB_ORIGIN` | apps/api | Frontend origin allowed by CORS |
+| `COOKIE_DOMAIN` | apps/api | Parent domain for the production session cookie, for example `zittbooks.in` |
+| `TRUST_PROXY` | apps/api | Number of trusted reverse proxies in front of the API |
 | `NEXT_PUBLIC_API_URL` | apps/web | Base URL the frontend uses to call the API |
 
 Never commit a real `.env` file.
+
+For the Lightsail API and Vercel web deployment, follow [the deployment guide](docs/deployment.md).
 
 ## Database setup
 
