@@ -8,7 +8,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Zittbooks",
   applicationName: "Zittbooks",
-  description: "Invoicing, customer ledger, sales, and stock management.",
+  metadataBase: new URL("https://zittbooks.in"),
+  description: "Zittbooks helps teams manage invoices, customer ledgers, payments, and stock in one place.",
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
