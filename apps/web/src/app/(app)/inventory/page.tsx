@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { ClipboardList, PackagePlus } from "lucide-react";
+import { ClipboardListIcon as ClipboardList } from "@solar-icons/react/linear/clipboard-list";
+import { BoxPlusIcon as PackagePlus } from "@solar-icons/react/linear/box-plus";
 import { Button } from "@/components/ui/Button";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";

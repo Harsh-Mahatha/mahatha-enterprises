@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { MoreHorizontal, Plus } from "lucide-react";
+import { MenuDotsIcon as MoreHorizontal } from "@solar-icons/react/linear/menu-dots";
+import { PlusIcon as Plus } from "@solar-icons/react/linear/plus";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";

@@ -1,9 +1,10 @@
 "use client";
 
+import { Brand } from "@/components/Brand";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { XIcon as X } from "@solar-icons/react/linear/x";
 import { navItems } from "@/constants/nav";
 import { useCan } from "@/features/auth/context";
 import { cn } from "@/lib/utils";
@@ -43,7 +44,7 @@ export function Sidebar() {
   return (
     <aside className="hidden w-60 shrink-0 border-r border-border md:flex md:flex-col">
       <div className="flex h-14 items-center border-b border-border px-4">
-        <span className="text-sm font-semibold">Mahatha Enterprises</span>
+        <Brand className="w-40" />
       </div>
       <SidebarNav />
     </aside>
@@ -63,7 +64,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
         <DialogPrimitive.Content className="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-card md:hidden">
           <DialogPrimitive.Title className="sr-only">Navigation</DialogPrimitive.Title>
           <div className="flex h-14 items-center justify-between border-b border-border px-4">
-            <span className="text-sm font-semibold">Mahatha Enterprises</span>
+            <Brand className="w-40" />
             <DialogPrimitive.Close className="rounded-sm p-1 hover:bg-accent">
               <X className="size-4" />
               <span className="sr-only">Close navigation</span>

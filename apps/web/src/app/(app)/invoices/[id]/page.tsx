@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { Pencil, Printer } from "lucide-react";
+import { PenIcon as Pencil } from "@solar-icons/react/linear/pen";
+import { PrinterIcon as Printer } from "@solar-icons/react/linear/printer";
 import { getInvoiceOutstanding } from "@mahatha/calculations";
 import type { InvoiceStatus } from "@mahatha/types";
 import { Badge } from "@/components/ui/Badge";

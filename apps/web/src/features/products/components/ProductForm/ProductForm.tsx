@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { PlusIcon as Plus } from "@solar-icons/react/linear/plus";
 import type { Product } from "@mahatha/types";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";

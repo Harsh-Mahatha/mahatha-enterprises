@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { EyeIcon as Eye } from "@solar-icons/react/linear/eye";
+import { EyeOffIcon as EyeOff } from "@solar-icons/react/linear/eye-off";
 import { Input, type InputProps } from "@/components/ui/Input";
 import { cn } from "@/lib/utils";
 

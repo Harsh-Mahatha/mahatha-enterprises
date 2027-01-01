@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes } from "react";
-import { Search } from "lucide-react";
+import { MagnifierIcon as Search } from "@solar-icons/react/linear/magnifier";
 import { cn } from "@/lib/utils";
 
 export type SearchInputProps = InputHTMLAttributes<HTMLInputElement>;

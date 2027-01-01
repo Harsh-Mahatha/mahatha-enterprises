@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { KeyRound, LogOut, Menu, User } from "lucide-react";
+import { KeyIcon as KeyRound } from "@solar-icons/react/linear/key";
+import { LogoutIcon as LogOut } from "@solar-icons/react/linear/logout";
+import { HamburgerMenuIcon as Menu } from "@solar-icons/react/linear/hamburger-menu";
+import { UserIcon as User } from "@solar-icons/react/linear/user";
 import { ROLE_LABELS } from "@mahatha/config";
 import { IconButton } from "@/components/ui/IconButton";
 import {

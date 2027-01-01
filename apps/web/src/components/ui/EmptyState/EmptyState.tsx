@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Inbox } from "lucide-react";
+import { InboxIcon as Inbox } from "@solar-icons/react/linear/inbox";
 import { cn } from "@/lib/utils";
 
 export type EmptyStateProps = {

@@ -2,7 +2,7 @@
 
 import type { ComponentPropsWithoutRef, HTMLAttributes } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { XIcon as X } from "@solar-icons/react/linear/x";
 import { cn } from "@/lib/utils";
 
 export const Modal = DialogPrimitive.Root;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Upload } from "lucide-react";
+import { UploadIcon as Upload } from "@solar-icons/react/linear/upload";
 import type { ImportResult, ImportRowMessage } from "@mahatha/types";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";

@@ -1,4 +1,4 @@
-import { AlertCircle } from "lucide-react";
+import { DangerCircleIcon as AlertCircle } from "@solar-icons/react/linear/danger-circle";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 

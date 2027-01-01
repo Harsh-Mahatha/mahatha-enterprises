@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { BarChart3, Boxes, TrendingUp, Wallet } from "lucide-react";
+import { ChartSquareIcon as BarChart3 } from "@solar-icons/react/linear/chart-square";
+import { BoxesIcon as Boxes } from "@solar-icons/react/linear/boxes";
+import { ChartSplineIcon as TrendingUp } from "@solar-icons/react/linear/chart-spline";
+import { WalletIcon as Wallet } from "@solar-icons/react/linear/wallet";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Text } from "@/components/ui/Typography";
 import { PageHeader } from "@/components/layout/PageHeader";

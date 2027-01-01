@@ -1,22 +1,20 @@
-import {
-  LayoutDashboard,
-  Users,
-  Package,
-  Boxes,
-  Receipt,
-  Wallet,
-  BarChart3,
-  Settings,
-  UserCog,
-  History,
-  type LucideIcon,
-} from "lucide-react";
+import { Widget2Icon as LayoutDashboard } from "@solar-icons/react/linear/widget-2";
+import { UsersGroupRoundedIcon as Users } from "@solar-icons/react/linear/users-group-rounded";
+import { BoxIcon as Package } from "@solar-icons/react/linear/box";
+import { BoxesIcon as Boxes } from "@solar-icons/react/linear/boxes";
+import { BillListIcon as Receipt } from "@solar-icons/react/linear/bill-list";
+import { WalletIcon as Wallet } from "@solar-icons/react/linear/wallet";
+import { ChartSquareIcon as BarChart3 } from "@solar-icons/react/linear/chart-square";
+import { SettingsIcon as Settings } from "@solar-icons/react/linear/settings";
+import { UserCogIcon as UserCog } from "@solar-icons/react/linear/user-cog";
+import { HistoryIcon as History } from "@solar-icons/react/linear/history";
+import type { Icon } from "@solar-icons/react/lib/types";
 import type { Permission } from "@mahatha/config";
 
 export type NavItem = {
   label: string;
   href: string;
-  icon: LucideIcon;
+  icon: Icon;
   /** Hidden from roles without it. */
   permission?: Permission;
 };

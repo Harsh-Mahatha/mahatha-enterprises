@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
-import { Plus } from "lucide-react";
+import { PlusIcon as Plus } from "@solar-icons/react/linear/plus";
 import { Button } from "@/components/ui/Button";
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/Table";
 import { InvoiceLine, type InvoiceLineValue } from "@/features/invoices/components/InvoiceLine";

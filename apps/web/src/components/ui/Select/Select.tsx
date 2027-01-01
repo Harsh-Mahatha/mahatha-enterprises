@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { Check, ChevronDown } from "lucide-react";
+import { CheckIcon as Check } from "@solar-icons/react/linear/check";
+import { AltArrowDownIcon as ChevronDown } from "@solar-icons/react/linear/alt-arrow-down";
 import { cn } from "@/lib/utils";
 
 export const Select = SelectPrimitive.Root;

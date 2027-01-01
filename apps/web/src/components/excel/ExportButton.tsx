@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download } from "lucide-react";
+import { DownloadIcon as Download } from "@solar-icons/react/linear/download";
 import { Button } from "@/components/ui/Button";
 import { toast } from "@/components/ui/Toast";
 

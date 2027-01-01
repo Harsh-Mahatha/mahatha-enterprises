@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { XIcon as X } from "@solar-icons/react/linear/x";
 import { useQuery } from "@tanstack/react-query";
 import { CurrencyDisplay } from "@/components/ui/CurrencyDisplay";
 import { IconButton } from "@/components/ui/IconButton";
