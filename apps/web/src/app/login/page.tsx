@@ -1,7 +1,26 @@
+import type { Metadata } from "next";
 import { Brand } from "@/components/Brand";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { LoginForm } from "@/features/auth/components";
 import { InvoiceArtwork } from "./InvoiceArtwork";
+
+const description = "Sign in to Zittbooks to manage invoices, customers, payments, and stock.";
+
+export const metadata: Metadata = {
+  title: "Sign in | Zittbooks",
+  description,
+  alternates: { canonical: "/login" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    url: "/login",
+    siteName: "Zittbooks",
+    title: "Sign in | Zittbooks",
+    description,
+    images: [{ url: "/icon.png", width: 192, height: 192, alt: "Zittbooks icon" }],
+  },
+  twitter: { card: "summary", title: "Sign in | Zittbooks", description, images: ["/icon.png"] },
+};
 
 export default function LoginPage() {
   return (
