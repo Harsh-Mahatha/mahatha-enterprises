@@ -93,7 +93,7 @@ export function ProductForm({ product, onSubmit, onCancel, submitting = false, e
               <div className="mt-1 border-t border-border pt-1">
                 <button
                   type="button"
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium text-primary hover:bg-accent focus:bg-accent focus:outline-none"
+                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium text-foreground hover:bg-accent focus:bg-accent focus:outline-none"
                   onClick={() => {
                     setUnitSelectOpen(false);
                     setAddUnitOpen(true);

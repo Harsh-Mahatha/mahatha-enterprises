@@ -1,19 +1,24 @@
 import { Brand } from "@/components/Brand";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { LoginForm } from "@/features/auth/components";
+import { InvoiceArtwork } from "./InvoiceArtwork";
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle><Brand className="block w-48" /></CardTitle>
-          <CardDescription>Sign in to continue.</CardDescription>
-        </CardHeader>
-        <CardContent>
+    <main className="grid min-h-dvh flex-1 lg:grid-cols-2">
+      <section className="relative flex items-center justify-center px-6 py-20 sm:px-12">
+        <div className="absolute top-5 right-5">
+          <ThemeToggle />
+        </div>
+        <div className="w-full max-w-[25rem]">
+          <Brand className="mb-12 block w-52" />
+          <h1 className="mb-7 text-3xl font-bold tracking-tight">Sign in</h1>
           <LoginForm />
-        </CardContent>
-      </Card>
-    </div>
+        </div>
+      </section>
+      <div aria-hidden="true" className="relative hidden overflow-hidden bg-navy lg:block">
+        <InvoiceArtwork />
+      </div>
+    </main>
   );
 }
