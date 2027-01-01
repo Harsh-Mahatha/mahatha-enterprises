@@ -16,14 +16,15 @@ the migrations if the super admin has not been created yet.
 
 ## 2. Prepare Lightsail
 
-Create a Linux instance and attach a static IP. Point the `api` DNS record for
-`zittbooks.in` at that IP. Open ports 80 and 443 in the Lightsail firewall.
-Keep port 4000 closed to the internet. Install a supported Node.js release,
-Nginx, and Git. Place the repository at `/opt/zittbooks` and run the API as a
-dedicated, non-root user.
+Create an Ubuntu instance with an x86-64 CPU and attach a static IP. Point the
+`api` DNS record for `zittbooks.in` at that IP. Open ports 80 and 443 in the
+Lightsail firewall. Keep port 4000 closed to the internet. Install Docker with
+the Compose plugin, Nginx, and curl. The container publishes port 4000 only on
+the instance's loopback interface. Nginx forwards HTTPS requests to it.
 
-Create `/opt/zittbooks/.env` on the instance with restricted file permissions.
-Use values appropriate to your database and proxy.
+Create `/opt/zittbooks/api.env` on the instance, owned by the runner user with
+mode 600. Use values appropriate to your database and proxy. This file stays
+on the instance and is never copied into the image or GitHub Actions.
 
 ```dotenv
 NODE_ENV=production
@@ -41,27 +42,47 @@ production, so both hosts must use HTTPS. A `vercel.app` preview domain cannot
 read a cookie scoped to `zittbooks.in`. Test authentication on the production
 domain or use a separate preview environment.
 
-Build from the repository root.
+The API image is built from `apps/api/Dockerfile` on a GitHub-hosted runner and
+published to GitHub Container Registry with the commit SHA as its tag. It
+contains the compiled API, shared packages, and generated Prisma client. The
+Lightsail runner pulls that image and starts `deploy/compose.api.yaml`. It
+does not build the image or run npm on the instance.
 
-```bash
-npm ci
-npm run db:generate
-npm run build:packages
-npm run build -w apps/api
-```
+## 3. Register the deployment runner
 
-Run the compiled server with a service manager. For example, a systemd unit
-can set `WorkingDirectory=/opt/zittbooks/apps/api`, load
-`EnvironmentFile=/opt/zittbooks/.env`, and run
-`/usr/bin/node /opt/zittbooks/apps/api/dist/server.js` as the dedicated user.
-Confirm the Node path with `command -v node` before creating the unit. Enable
-automatic restart and start the service.
+In the GitHub repository, open **Settings → Actions → Runners → New
+self-hosted runner**. Follow the displayed Linux x64 registration commands on
+Lightsail. Register it to this repository with the additional label
+`zittbooks-api`. Install and start the generated `svc.sh` systemd service as
+the unprivileged runner user. That user must be able to run `docker compose`
+and read `/opt/zittbooks/api.env`. Docker group membership effectively grants
+root access on the instance, so treat that account as privileged.
+
+The workflow at `.github/workflows/deploy-api.yml` runs on pushes to `main`
+and can also be started manually. The build job uses GitHub's hosted runner.
+The deploy job uses the Lightsail runner, pulls the exact built image, starts
+the container, and checks `http://127.0.0.1:4000/api/health`. If the check
+fails and a previous image exists, the workflow restores that image. The
+workflow is active once it is merged into `main` and the runner is online.
+The workflow targets `linux/amd64`, so choose an x86-64 Lightsail instance.
+If the GitHub package is private, make sure this repository's Actions have
+permission to read its GHCR package. The workflow uses `GITHUB_TOKEN` for
+registry access and needs no personal access token on the server.
+
+This repository is currently public. GitHub recommends against using
+self-hosted runners with public repositories because untrusted workflow code
+can compromise the machine. Make the repository private or put the deployment
+workflow in a private repository before registering a persistent runner on
+your production instance. Only allow trusted changes into `main`.
+Apply database migrations before merging a change that requires new tables or
+columns. This workflow deploys the API image and does not run migrations.
 
 Configure Nginx for `api.zittbooks.in` with a reverse proxy to
 `http://127.0.0.1:4000`. Forward the original Host and client IP headers.
 Set up a TLS certificate for `api.zittbooks.in`, redirect HTTP to HTTPS, and
 configure certificate renewal. The API expects one trusted reverse proxy when
-`TRUST_PROXY=1`.
+`TRUST_PROXY=1`. The container has a health check that also tests database
+connectivity. Keep the production database connection outside the image.
 
 Check `https://api.zittbooks.in/api/health`. It returns HTTP 200 with
 `database: "connected"` when the service and database are available. It
@@ -69,7 +90,7 @@ returns HTTP 503 if the database is unavailable. Check the response headers
 from an allowed frontend origin for `Access-Control-Allow-Origin` and
 `Access-Control-Allow-Credentials` before connecting the web app.
 
-## 3. Deploy the web app on Vercel
+## 4. Deploy the web app on Vercel
 
 Import this repository as a monorepo project. Keep the shared `packages`
 workspaces available to the build. Build the packages before building
