@@ -1,4 +1,4 @@
-import { AlertCircle } from "lucide-react";
+import { DangerCircleIcon as AlertCircle } from "@solar-icons/react/linear/danger-circle";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -18,12 +18,12 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border px-6 py-16 text-center",
+        "flex flex-col items-center justify-center gap-3 rounded-lg border border-border bg-card px-6 py-16 text-center",
         className,
       )}
     >
-      <div className="flex size-10 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-        <AlertCircle className="size-5" />
+      <div className="flex size-12 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
+        <AlertCircle className="size-6" />
       </div>
       <div className="flex flex-col gap-1">
         <p className="text-sm font-medium">{title}</p>

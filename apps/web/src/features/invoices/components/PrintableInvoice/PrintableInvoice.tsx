@@ -53,7 +53,7 @@ function paginate<T>(items: T[], lastPageCapacity: number): T[][] {
   return pages;
 }
 
-// A dedicated, self-contained print layout — deliberately not composed from
+// A dedicated, self-contained print layout, deliberately not composed from
 // the app's themed UI atoms. It must render the same black-on-white way
 // regardless of the viewer's light/dark preference, since that's what ends
 // up on paper. Modelled on a bordered, tabular invoice format (boxed header,
@@ -151,7 +151,7 @@ function CustomerDetails({ invoice }: { invoice: Invoice }) {
       <div className="flex-1 p-1.5">
         <p>
           <span className="font-semibold">Billed to : </span>
-          {invoice.customer?.name ?? "—"}
+          {invoice.customer?.name ?? ""}
         </p>
         {invoice.customer?.address ? (
           <p>
@@ -189,10 +189,10 @@ function InvoiceItems({ items, startIndex }: { items: InvoiceItem[]; startIndex:
         {items.map((item, index) => (
           <tr key={item.id}>
             <td className="border-b border-gray-300 px-1.5 py-0.5">{startIndex + index + 1}</td>
-            <td className="border-b border-gray-300 px-1.5 py-0.5">{item.product?.name ?? "—"}</td>
+            <td className="border-b border-gray-300 px-1.5 py-0.5">{item.product?.name ?? ""}</td>
             <td className="border-b border-gray-300 px-1.5 py-0.5 text-right">{item.quantity}</td>
             <td className="border-b border-gray-300 px-1.5 py-0.5">
-              {item.product?.unit ?? "—"}
+              {item.product?.unit ?? ""}
             </td>
             <td className="border-b border-gray-300 px-1.5 py-0.5 text-right">
               {formatCurrency(Number(item.mrp))}

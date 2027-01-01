@@ -26,7 +26,7 @@ function buildColumns(showCustomer: boolean): DataTableColumn<Payment>[] {
   ];
 
   if (showCustomer) {
-    columns.push({ id: "customer", header: "Customer", cell: (row) => row.customer?.name ?? "—" });
+    columns.push({ id: "customer", header: "Customer", cell: (row) => row.customer?.name ?? "N/A" });
   }
 
   columns.push(
@@ -37,8 +37,8 @@ function buildColumns(showCustomer: boolean): DataTableColumn<Payment>[] {
       className: "text-right",
     },
     { id: "mode", header: "Mode", cell: (row) => <Badge variant="outline">{modeLabel[row.mode]}</Badge> },
-    { id: "reference", header: "Reference", cell: (row) => row.reference ?? "—" },
-    { id: "createdBy", header: "Recorded by", cell: (row) => row.createdBy?.name ?? "—" },
+    { id: "reference", header: "Reference", cell: (row) => row.reference ?? "N/A" },
+    { id: "createdBy", header: "Recorded by", cell: (row) => row.createdBy?.name ?? "N/A" },
   );
 
   return columns;

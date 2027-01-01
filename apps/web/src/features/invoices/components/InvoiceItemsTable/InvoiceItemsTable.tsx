@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
-import { Plus } from "lucide-react";
+import { PlusIcon as Plus } from "@solar-icons/react/linear/plus";
 import { Button } from "@/components/ui/Button";
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/Table";
 import { InvoiceLine, type InvoiceLineValue } from "@/features/invoices/components/InvoiceLine";
@@ -30,7 +30,7 @@ export function InvoiceItemsTable({ items, lineTotals, onChange }: InvoiceItemsT
   }
 
   // Quantity/Price are plain text inputs, so Enter has no default behavior to
-  // preserve — it's repurposed to advance focus the same way Tab already
+  // preserve. It's repurposed to advance focus the same way Tab already
   // does. The product field is left alone: its Enter opens/confirms the
   // dropdown, which would be lost if we intercepted it here too.
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -52,9 +52,9 @@ export function InvoiceItemsTable({ items, lineTotals, onChange }: InvoiceItemsT
 
   return (
     <div className="flex flex-col gap-3">
-      <div ref={containerRef} className="rounded-lg border border-border" onKeyDown={handleKeyDown}>
-        <Table>
-          <TableHeader>
+      <div ref={containerRef} className="@container rounded-lg border" onKeyDown={handleKeyDown}>
+        <Table className="@max-2xl:block @max-2xl:[&_tbody]:block">
+          <TableHeader className="@max-2xl:sr-only">
             <TableRow>
               <TableHead>Product</TableHead>
               <TableHead>Quantity</TableHead>
@@ -77,7 +77,7 @@ export function InvoiceItemsTable({ items, lineTotals, onChange }: InvoiceItemsT
           </TableBody>
         </Table>
       </div>
-      <Button type="button" variant="outline" size="sm" className="self-start" onClick={() => onChange([...items, emptyLine()])}>
+      <Button type="button" variant="secondary" className="sm:self-start" onClick={() => onChange([...items, emptyLine()])}>
         <Plus />
         Add line
       </Button>

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { Printer } from "lucide-react";
+import { PrinterIcon as Printer } from "@solar-icons/react/linear/printer";
 import { Button } from "@/components/ui/Button";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";

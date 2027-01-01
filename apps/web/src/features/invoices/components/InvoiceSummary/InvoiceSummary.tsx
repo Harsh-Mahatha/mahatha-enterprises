@@ -9,7 +9,7 @@ export type InvoiceSummaryProps = {
 
 export function InvoiceSummary({ subtotal, discountTotal, total, outstanding }: InvoiceSummaryProps) {
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-border p-4">
+    <div className="flex flex-col gap-3 rounded-lg border bg-card p-5">
       <div className="flex justify-between text-sm">
         <span className="text-muted-foreground">Subtotal</span>
         <CurrencyDisplay value={Number(subtotal)} />
@@ -21,7 +21,7 @@ export function InvoiceSummary({ subtotal, discountTotal, total, outstanding }: 
           <CurrencyDisplay value={Number(discountTotal)} />
         </span>
       </div>
-      <div className="flex justify-between border-t border-border pt-2 text-base font-semibold">
+      <div className="flex justify-between border-t border-dashed border-input pt-3 text-xl font-bold">
         <span>Total</span>
         <CurrencyDisplay value={Number(total)} />
       </div>

@@ -101,7 +101,7 @@ export default function NewInvoicePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Create invoice" description="Record a new sale." />
+      <PageHeader title="New invoice" />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Customer" htmlFor="customerId" required>

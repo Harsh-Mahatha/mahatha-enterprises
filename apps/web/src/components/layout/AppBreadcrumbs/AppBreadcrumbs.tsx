@@ -20,7 +20,7 @@ const PATH_LABELS: Record<string, string> = {
   "/inventory/entry": "Stock entry",
   "/inventory/adjustment": "Stock adjustment",
   "/invoices": "Invoices",
-  "/invoices/new": "Create invoice",
+  "/invoices/new": "New invoice",
   "/payments": "Payments",
   "/payments/new": "Record payment",
   "/reports": "Reports",

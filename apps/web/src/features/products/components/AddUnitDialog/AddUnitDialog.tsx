@@ -47,7 +47,7 @@ export function AddUnitDialog({ open, onOpenChange, onCreated }: AddUnitDialogPr
   }
 
   // Rendered in a portal, but React still bubbles submit events through the
-  // component tree — stop it so the surrounding product form isn't submitted.
+  // component tree. Stop it so the surrounding product form isn't submitted.
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     event.stopPropagation();

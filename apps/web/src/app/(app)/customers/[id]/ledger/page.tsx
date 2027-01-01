@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { PlusIcon as Plus } from "@solar-icons/react/linear/plus";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
 import { CurrencyDisplay } from "@/components/ui/CurrencyDisplay";
@@ -47,8 +47,7 @@ export default function CustomerLedgerPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title={`${data.customer.name} — Ledger`}
-        description="Opening balance, invoices, and payments for this customer."
+        title={`${data.customer.name} · Ledger`}
         actions={
           <>
             <ExportButton

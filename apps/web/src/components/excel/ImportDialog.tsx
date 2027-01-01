@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Upload } from "lucide-react";
+import { UploadIcon as Upload } from "@solar-icons/react/linear/upload";
 import type { ImportResult, ImportRowMessage } from "@mahatha/types";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -112,7 +112,7 @@ export function ImportDialog(props: ImportDialogProps) {
   return (
     <Modal>
       <ModalTrigger asChild>
-        <Button variant="outline">
+        <Button variant="ghost" className="px-2 text-muted-foreground sm:px-3">
           <Upload />
           Import Excel
         </Button>

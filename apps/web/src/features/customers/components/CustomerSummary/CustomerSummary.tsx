@@ -13,10 +13,10 @@ export function CustomerSummary({ customer }: CustomerSummaryProps) {
   return (
     <Card>
       <CardContent className="grid gap-4 pt-6 sm:grid-cols-2">
-        <DescriptionItem label="Phone">{customer.phone ?? "—"}</DescriptionItem>
-        <DescriptionItem label="Email">{customer.email ?? "—"}</DescriptionItem>
+        <DescriptionItem label="Phone">{customer.phone ?? "Not set"}</DescriptionItem>
+        <DescriptionItem label="Email">{customer.email ?? "Not set"}</DescriptionItem>
         <DescriptionItem label="Address" className="sm:col-span-2">
-          {customer.address ?? "—"}
+          {customer.address ?? "Not set"}
         </DescriptionItem>
         <DescriptionItem label="Opening balance">
           <CurrencyDisplay value={Number(customer.openingBalance)} />

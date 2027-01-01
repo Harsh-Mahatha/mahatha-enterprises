@@ -62,9 +62,10 @@ export function PaymentForm({
             onValueChange={(value) => setValues((prev) => ({ ...prev, customerId: value }))}
           />
         </FormField>
-        <FormField label="Amount" htmlFor="amount" required>
+        <FormField label="Amount (₹)" htmlFor="amount" required>
           <Input
             id="amount"
+            className="font-bold tabular-nums sm:text-lg"
             type="number"
             step="0.01"
             min="0"
@@ -99,7 +100,7 @@ export function PaymentForm({
             required
           />
         </FormField>
-        <FormField label="Reference" htmlFor="reference" description="e.g. transaction ID or cheque number.">
+        <FormField label="Reference" htmlFor="reference" description="Transaction ID or cheque number">
           <Input
             id="reference"
             value={values.reference}

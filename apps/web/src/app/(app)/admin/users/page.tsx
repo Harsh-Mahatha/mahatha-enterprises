@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { PlusIcon as Plus } from "@solar-icons/react/linear/plus";
 import { ROLE_LABELS } from "@mahatha/config";
 import type { ManagedUser, Role } from "@mahatha/types";
 import { Badge } from "@/components/ui/Badge";
@@ -63,7 +63,6 @@ function UsersView() {
   return (
     <ListPageLayout
       title="Users"
-      description="Who can sign in, and what they can do."
       actions={
         <>
           <ExportButton onExport={async () => downloadExcel("users", userColumns, await userService.listUsers())} />

@@ -35,7 +35,7 @@ export default function StockEntryPage() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex max-w-3xl flex-col gap-6">
       <PageHeader title="Stock entry" description="Record stock received from outside the system." />
       <StockEntryForm
         onSubmit={(values) => {

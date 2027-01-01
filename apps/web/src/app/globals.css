@@ -1,72 +1,59 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+}
+
 /* next-themes toggles a `dark` class on <html>; make Tailwind's dark:
    variant respond to that instead of only prefers-color-scheme. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --radius: 0.625rem;
-
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-
-  --card: #ffffff;
-  --card-foreground: #0a0a0a;
-
-  --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
-
-  --primary: #171717;
-  --primary-foreground: #fafafa;
-
-  --secondary: #f5f5f5;
-  --secondary-foreground: #171717;
-
-  --muted: #f5f5f5;
-  --muted-foreground: #737373;
-
-  --accent: #f0f0f0;
-  --accent-foreground: #171717;
-
-  --destructive: #dc2626;
-  --destructive-foreground: #fefefe;
-
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #a3a3a3;
+  --radius: 0.75rem;
+  --navy: #142b40;
+  --primary: #f47732;
+  --primary-foreground: #0c2133;
+  --background: #fafaf8;
+  --foreground: var(--navy);
+  --card: #fff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: #e4eaf0;
+  --secondary-foreground: var(--foreground);
+  --muted: #f1f4f6;
+  --muted-foreground: #526779;
+  --accent: #e9eff4;
+  --accent-foreground: var(--foreground);
+  --destructive: #b72e29;
+  --destructive-foreground: #fff;
+  --border: #dce3e9;
+  --input: #bdcad5;
+  --ring: #ba4c10;
+  --solar-stroke-width: 1.75;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
-
-  --card: #171717;
-  --card-foreground: #fafafa;
-
-  --popover: #171717;
-  --popover-foreground: #fafafa;
-
-  --primary: #fafafa;
-  --primary-foreground: #171717;
-
-  --secondary: #262626;
-  --secondary-foreground: #fafafa;
-
-  --muted: #262626;
-  --muted-foreground: #a3a3a3;
-
-  --accent: #262626;
-  --accent-foreground: #fafafa;
-
-  --destructive: #f87171;
-  --destructive-foreground: #2a0a0a;
-
-  --border: #262626;
-  --input: #262626;
-  --ring: #525252;
+  --background: #0c1d2d;
+  --foreground: #fafaf8;
+  --card: #142b40;
+  --secondary: #2a4259;
+  --muted: #1c354b;
+  --muted-foreground: #aec0d1;
+  --accent: #243f57;
+  --destructive: #ff9087;
+  --destructive-foreground: #320f0c;
+  --border: #30475b;
+  --input: #51697f;
+  --ring: #ff9c65;
 }
 
 @theme inline {
+  --color-navy: var(--navy);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -100,17 +87,29 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "DM Sans", system-ui, sans-serif;
 }
 
 body {
+  font-family: var(--font-sans);
   background: var(--background);
   color: var(--foreground);
 }
 
-* {
-  border-color: var(--border);
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  button:enabled,
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
 
 @media print {
@@ -119,8 +118,8 @@ body {
   }
 
   /* Printed output is always black-on-white, regardless of the viewer's
-     light/dark preference — PrintableInvoice sets its own colors explicitly,
-     this is just a safety net against anything else leaking through. */
+     light/dark preference. PrintableInvoice sets its own colors explicitly.
+     This is just a safety net against anything else leaking through. */
   html,
   body {
     background: #ffffff !important;

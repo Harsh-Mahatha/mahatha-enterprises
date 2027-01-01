@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { Pencil, Printer } from "lucide-react";
+import { PenIcon as Pencil } from "@solar-icons/react/linear/pen";
+import { PrinterIcon as Printer } from "@solar-icons/react/linear/printer";
 import { getInvoiceOutstanding } from "@mahatha/calculations";
 import type { InvoiceStatus } from "@mahatha/types";
 import { Badge } from "@/components/ui/Badge";
@@ -96,13 +97,13 @@ export default function InvoiceDetailPage() {
                 {invoice.customer.name}
               </Link>
             ) : (
-              "—"
+              "Not set"
             )}
           </DescriptionItem>
           <DescriptionItem label="Status">
             <Badge variant={statusVariant[invoice.status]}>{invoice.status}</Badge>
           </DescriptionItem>
-          <DescriptionItem label="Created by">{invoice.createdBy?.name ?? "—"}</DescriptionItem>
+          <DescriptionItem label="Created by">{invoice.createdBy?.name ?? "Not set"}</DescriptionItem>
         </CardContent>
       </Card>
 
@@ -120,7 +121,7 @@ export default function InvoiceDetailPage() {
           <TableBody>
             {(invoice.items ?? []).map((item) => (
               <TableRow key={item.id}>
-                <TableCell>{item.product?.name ?? "—"}</TableCell>
+                <TableCell>{item.product?.name ?? "Not set"}</TableCell>
                 <TableCell>{item.quantity}</TableCell>
                 <TableCell className="text-right">
                   <CurrencyDisplay value={Number(item.mrp)} />

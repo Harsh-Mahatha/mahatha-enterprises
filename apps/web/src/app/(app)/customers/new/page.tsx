@@ -30,8 +30,8 @@ export default function NewCustomerPage() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader title="Add customer" description="Create a new customer record." />
+    <div className="flex max-w-3xl flex-col gap-6">
+      <PageHeader title="Add customer" />
       <CustomerForm
         onSubmit={(values) => {
           setError(null);

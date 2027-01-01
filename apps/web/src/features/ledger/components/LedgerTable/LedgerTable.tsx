@@ -28,7 +28,7 @@ const columns: DataTableColumn<CustomerLedgerEntry>[] = [
     header: "Type",
     cell: (row) => <Badge variant={typeVariant[row.type]}>{typeLabel[row.type]}</Badge>,
   },
-  { id: "notes", header: "Notes", cell: (row) => row.notes ?? "—" },
+  { id: "notes", header: "Notes", cell: (row) => row.notes ?? "N/A" },
   {
     id: "amount",
     header: "Amount",

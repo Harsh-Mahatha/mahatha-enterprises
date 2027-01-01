@@ -13,7 +13,7 @@ function createQueryClient() {
     // mutation marks all cached data stale. Only queries currently on screen
     // refetch right away; the rest refetch the next time they're shown. This
     // is what makes the long staleTime below safe. The signed-in user is
-    // excluded — it only changes through login/logout, which set it directly.
+    // excluded. It only changes through login/logout, which set it directly.
     mutationCache: new MutationCache({
       onSuccess: () => {
         void client.invalidateQueries({ predicate: (query) => query.queryKey[0] !== "auth" });

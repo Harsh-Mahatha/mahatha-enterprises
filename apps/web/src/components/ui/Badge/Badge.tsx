@@ -3,18 +3,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 export const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium",
+  "inline-flex items-center gap-2 text-[13px] font-semibold",
   {
     variants: {
       variant: {
-        default: "border-transparent bg-secondary text-secondary-foreground",
-        outline: "border-border text-foreground",
-        success: "border-transparent bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400",
-        warning: "border-transparent bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400",
-        error: "border-transparent bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400",
-        info: "border-transparent bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400",
+        default: "text-muted-foreground",
+        outline: "font-medium text-foreground",
+        success: "text-emerald-800 dark:text-emerald-300 before:bg-emerald-500",
+        warning: "text-amber-900 dark:text-amber-300 before:bg-amber-500",
+        error: "text-red-800 dark:text-red-300 before:bg-red-500",
+        info: "text-foreground before:bg-muted-foreground",
       },
     },
+    compoundVariants: [
+      { variant: ["success", "warning", "error", "info"], className: "before:size-2 before:rounded-full" },
+    ],
     defaultVariants: {
       variant: "default",
     },

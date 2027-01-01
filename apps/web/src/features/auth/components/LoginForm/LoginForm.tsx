@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ArrowRightIcon } from "@solar-icons/react/linear/arrow-right";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -31,10 +32,11 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <FormField label="Username" htmlFor="username" required>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <FormField label="Username" htmlFor="username">
         <Input
           id="username"
+          className="h-12 sm:text-base"
           autoComplete="username"
           autoCapitalize="none"
           autoCorrect="off"
@@ -44,18 +46,19 @@ export function LoginForm() {
           required
         />
       </FormField>
-      <FormField label="Password" htmlFor="password" required>
+      <FormField label="Password" htmlFor="password">
         <PasswordInput
           id="password"
+          className="h-12 sm:text-base"
           autoComplete="current-password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           required
         />
       </FormField>
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
-      <Button type="submit" loading={submitting} className="mt-2">
-        Sign in
+      {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+      <Button type="submit" loading={submitting} size="lg" className="mt-2 h-[3.25rem]">
+        Sign in {!submitting && <ArrowRightIcon />}
       </Button>
     </form>
   );

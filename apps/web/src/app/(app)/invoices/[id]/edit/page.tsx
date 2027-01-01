@@ -147,7 +147,7 @@ function EditInvoiceForm({ invoice }: { invoice: Invoice }) {
 
       <Card>
         <CardContent className="grid gap-4 pt-6 sm:grid-cols-3">
-          <DescriptionItem label="Customer">{invoice.customer?.name ?? "—"}</DescriptionItem>
+          <DescriptionItem label="Customer">{invoice.customer?.name ?? "Not set"}</DescriptionItem>
           <FormField label="Date" htmlFor="date" required>
             <Input id="date" type="date" value={date} onChange={(event) => setDate(event.target.value)} required />
           </FormField>

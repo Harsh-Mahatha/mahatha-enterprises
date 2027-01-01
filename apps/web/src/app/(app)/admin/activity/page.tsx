@@ -29,13 +29,13 @@ const columns: DataTableColumn<AuditLogEntry>[] = [
     header: "Changes",
     cell: (row) => {
       const changes = Object.entries(row.changes ?? {});
-      if (changes.length === 0) return "—";
+      if (changes.length === 0) return "Not set";
       return (
         <ul className="space-y-1 text-xs text-muted-foreground">
           {changes.map(([field, { from, to }]) => (
             <li key={field}>
-              <span className="font-medium text-foreground">{field}</span>: {String(from ?? "—")} →{" "}
-              {String(to ?? "—")}
+              <span className="font-medium text-foreground">{field}</span>: {String(from ?? "Not set")} →{" "}
+              {String(to ?? "Not set")}
             </li>
           ))}
         </ul>
@@ -58,7 +58,6 @@ function ActivityView() {
   return (
     <ListPageLayout
       title="Activity log"
-      description="Who changed what, newest first."
       actions={
         <ExportButton
           onExport={async () =>

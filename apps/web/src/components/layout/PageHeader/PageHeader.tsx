@@ -9,8 +9,8 @@ export type PageHeaderProps = {
 
 export function PageHeader({ title, description, actions }: PageHeaderProps) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-col gap-1">
+    <div className="flex flex-col flex-wrap gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 flex-col gap-1 [overflow-wrap:anywhere]">
         <Heading as="h1">{title}</Heading>
         {description ? <Text variant="muted">{description}</Text> : null}
       </div>

@@ -8,8 +8,8 @@ export type HeadingProps = {
 };
 
 const headingStyles: Record<NonNullable<HeadingProps["as"]>, string> = {
-  h1: "text-2xl font-semibold tracking-tight",
-  h2: "text-xl font-semibold tracking-tight",
+  h1: "text-[1.75rem] leading-tight font-bold tracking-[-0.035em] lg:text-[2rem]",
+  h2: "text-xl font-bold tracking-tight",
   h3: "text-lg font-semibold",
   h4: "text-base font-semibold",
 };

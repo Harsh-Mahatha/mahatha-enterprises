@@ -58,7 +58,6 @@ export function ProductTable({ products, loading }: ProductTableProps) {
       rowKey={(row) => row.id}
       loading={loading}
       emptyTitle="No products yet."
-      emptyDescription="Add your first product to get started."
       onRowClick={(row) => router.push(`/products/${row.id}`)}
     />
   );

@@ -27,7 +27,7 @@ export function PaymentSummary({ payment }: PaymentSummaryProps) {
               {payment.customer.name}
             </Link>
           ) : (
-            "—"
+            "Not set"
           )}
         </DescriptionItem>
         <DescriptionItem label="Amount">
@@ -39,10 +39,10 @@ export function PaymentSummary({ payment }: PaymentSummaryProps) {
         <DescriptionItem label="Mode">
           <Badge variant="outline">{modeLabel[payment.mode]}</Badge>
         </DescriptionItem>
-        <DescriptionItem label="Recorded by">{payment.createdBy?.name ?? "—"}</DescriptionItem>
-        <DescriptionItem label="Reference">{payment.reference ?? "—"}</DescriptionItem>
+        <DescriptionItem label="Recorded by">{payment.createdBy?.name ?? "Not set"}</DescriptionItem>
+        <DescriptionItem label="Reference">{payment.reference ?? "Not set"}</DescriptionItem>
         <DescriptionItem label="Notes" className="sm:col-span-2">
-          {payment.notes ?? "—"}
+          {payment.notes ?? "Not set"}
         </DescriptionItem>
       </CardContent>
     </Card>

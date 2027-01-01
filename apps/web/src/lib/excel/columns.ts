@@ -109,7 +109,7 @@ export const activityColumns: ExcelColumn<AuditLogEntry>[] = [
     width: 60,
     value: (row) =>
       Object.entries(row.changes ?? {})
-        .map(([field, { from, to }]) => `${field}: ${from ?? "—"} → ${to ?? "—"}`)
+        .map(([field, { from, to }]) => `${field}: ${from ?? "Not set"} → ${to ?? "Not set"}`)
         .join("; "),
   },
 ];
