@@ -10,9 +10,9 @@ healthRouter.get("/", async (_req, res) => {
     .then(() => "connected" as const)
     .catch(() => "unavailable" as const);
 
-  const response: ApiResponse<{ status: "ok"; database: "connected" | "unavailable" }> = {
+  const response: ApiResponse<{ status: "ok" | "degraded"; database: "connected" | "unavailable" }> = {
     success: true,
-    data: { status: "ok", database },
+    data: { status: database === "connected" ? "ok" : "degraded", database },
   };
-  res.json(response);
+  res.status(database === "connected" ? 200 : 503).json(response);
 });

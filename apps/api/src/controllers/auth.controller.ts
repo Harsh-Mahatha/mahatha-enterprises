@@ -10,6 +10,7 @@ function sessionCookieOptions(expiresAt: Date) {
     httpOnly: true,
     secure: env.nodeEnv === "production",
     sameSite: "lax" as const,
+    domain: env.cookieDomain,
     expires: expiresAt,
     path: "/",
   };
@@ -34,7 +35,13 @@ export async function logout(req: Request, res: Response) {
   if (token) {
     await authService.logout(token);
   }
-  res.clearCookie(SESSION_COOKIE_NAME, { path: "/" });
+  res.clearCookie(SESSION_COOKIE_NAME, {
+    domain: env.cookieDomain,
+    path: "/",
+    sameSite: "lax",
+    secure: env.nodeEnv === "production",
+    httpOnly: true,
+  });
 
   const response: ApiResponse<null> = { success: true, data: null };
   res.json(response);
