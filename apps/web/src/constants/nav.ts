@@ -21,11 +21,11 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Invoices", href: "/invoices", icon: Receipt },
+  { label: "Payments", href: "/payments", icon: Wallet },
   { label: "Customers", href: "/customers", icon: Users },
   { label: "Products", href: "/products", icon: Package },
   { label: "Inventory", href: "/inventory", icon: Boxes },
-  { label: "Invoices", href: "/invoices", icon: Receipt },
-  { label: "Payments", href: "/payments", icon: Wallet },
   { label: "Reports", href: "/reports", icon: BarChart3, permission: "reports:view" },
   { label: "Settings", href: "/settings", icon: Settings, permission: "settings:edit" },
   { label: "Users", href: "/admin/users", icon: UserCog, permission: "users:manage" },

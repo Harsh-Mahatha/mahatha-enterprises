@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { AppBreadcrumbs } from "@/components/layout/AppBreadcrumbs";
 import { Header } from "@/components/layout/Header";
 import { MobileSidebar, Sidebar } from "@/components/layout/Sidebar";
 
@@ -18,10 +17,7 @@ export function AppShell({ children }: AppShellProps) {
       <MobileSidebar open={mobileNavOpen} onOpenChange={setMobileNavOpen} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header onMenuClick={() => setMobileNavOpen(true)} />
-        <main className="flex-1 overflow-x-hidden p-4 sm:p-6">
-          <div className="mb-4">
-            <AppBreadcrumbs />
-          </div>
+        <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-6 sm:px-6 lg:p-8 xl:px-10">
           {children}
         </main>
       </div>
